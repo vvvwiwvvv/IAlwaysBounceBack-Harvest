@@ -4,6 +4,7 @@ signal opened(rarity:int)
 @onready var models = [$chestgreen,$chestblue,$chestred] 
 @onready var modelsanim = [$chestgreen/AnimationPlayer,$chestblue/AnimationPlayer,$chestred/AnimationPlayer] 
 var rarity
+var open = false
 
 func setup(r) -> void:
 	add_to_group("chests")
@@ -12,6 +13,7 @@ func setup(r) -> void:
 		if i != rarity:
 			models[i].queue_free()
 	rotation.y = randf()*360 -180
+
 
 
 func _physics_process(delta: float) -> void:
@@ -23,6 +25,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("players"):
 		opened.emit(rarity)
 		modelsanim[rarity].play("animation")
+		open = true
 		$Area3D.queue_free()
 		
 		

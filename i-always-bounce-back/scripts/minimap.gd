@@ -14,10 +14,11 @@ func _draw() -> void:
 	var r = c.x
 	draw_circle(c, r, Color("080a14b8"))
 	for e in get_tree().get_nodes_in_group("chests"):
-		var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30
-		if (p-c).length() > r:
-			p = c+(p-c).normalized()*r
-		draw_texture(chest_dot, p - chest_dot.get_size() * 0.5)
+		if not e.open:
+			var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30
+			if (p-c).length() > r:
+				p = c+(p-c).normalized()*r
+			draw_texture(chest_dot, p - chest_dot.get_size() * 0.5)
 		
 	for e in get_tree().get_nodes_in_group("enemies"):
 		var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30

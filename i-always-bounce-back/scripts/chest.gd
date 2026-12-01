@@ -9,10 +9,11 @@ var items = Items.items
 var rares = []
 var legs = []
 var commons = []
-
 func _ready() -> void:
 	visible = false
 	_game.chest_toggled.connect(_on_chest_toggled)
+	
+
 
 
 func _on_chest_toggled(open: bool, rarity:int) -> void:

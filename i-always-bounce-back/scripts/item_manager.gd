@@ -216,14 +216,17 @@ func _slow_and_steady(delta):
 			game.heal_player(2*effects["slow_and_steady"].count)
 	else:
 		timer = 0
+		
 var sprees = 0
-func _spree(_x,killed):
-	print(sprees)
+func _spree(enemy,killed):
+	enemy.take_hit(effects["spree"].value*sprees,Vector3(0,0,0),0,true)
 	if killed:
 		sprees+=effects["spree"].count*3
 		game._apply_stats()
+
 func __spree():
 	sprees=0
+
 func _chain_bolt(enemy,_z):
 	game.sound(_electric)
 	var e =enemy
