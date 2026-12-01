@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cxcp8xkuljc67"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqypj"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0, 0.8160001, 0.96, 0.38431373)
+metallic = 1.0
+emission_energy_multiplier = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wq7lk"]
+material = SubResource("StandardMaterial3D_mqypj")
+radius = 1.2
+height = 2.4
+
+[node name="Shield" type="MeshInstance3D" unique_id=80990155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009283066, 1.1920929e-07, 0.0050714016)
+mesh = SubResource("SphereMesh_wq7lk")

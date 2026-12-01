@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://caal1n2hg4dbp"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c04vxsi321gry" path="res://enemies/slime/blendSlime.fbx" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/death_fog.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://c2vvplhhimthr" path="res://enemies/slime/Slime_Blue.png" id="4"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.45
+
+[node name="Slime" type="CharacterBody3D" unique_id=1342732803]
+script = ExtResource("1")
+max_health = 10.0
+move_speed = 2.4
+damage = 5.0
+attack_range = 1.4
+attack_cooldown = 1.1
+hops = true
+hop_velocity = 4.2
+hop_interval = 0.6
+death_time = 0.3
+despawn_delay = 0.35
+death_animation = "Armature|DeathFlat"
+fog_scene = ExtResource("3")
+albedo_texture = ExtResource("4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1621383507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="." unique_id=1959646549 instance=ExtResource("2")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.06, 0)

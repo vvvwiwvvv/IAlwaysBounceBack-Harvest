@@ -1,0 +1,11 @@
+<h1 class="text-center">Harvest hackathon</h1>
+<h2 class="text-center"><em><strong>OVERVIEW</strong>&nbsp;</em></h2>
+<p class="text-center">Play as the warrior princess and rescue your royal Knight from the clutches of the Grand Phoenix, venture deep into enemy territory and&nbsp;&nbsp;survive an onslaught of monster. Defeat the grand guardians to venture deeper, confront the Phoenix and fulfil your promise.</p>
+<p class="text-center">Your adventure isnt completely hopeless! Make a deal with the time god sponsoring your kindom, and receive the ability to rewind time upon death...&nbsp;</p>
+<p class="text-center">No deal is free however, make sure to accumulate enough style points by maintaining a kill streak midair, or risk not providing enough entertainment to the time god.</p>
+<h2 class="text-center"><em>MECHANICS</em></h2>
+<p class="text-center">No run is the same! enemies have a chance to drop chests containing 46 different items that can enhance and augment you abilities in unique and playstyle-altering ways.. Utilise the shop between rounds and spend points to buy stat upgrades, which will massively aid you and your items, be careful though, as exess points can be converted into style once the run has ended.</p>
+<h2><em>CONTROLS</em></h2>
+<ul><li>WASD to move</li><li>SPACE to hop</li><li>LMB to dash and bounce off of enemies</li><li>RMB to parry</li><li>B to open shop</li><li>Q to activate ability (if you have one!)</li></ul>
+<h2><em>CREDITS</em></h2>
+<ul><li>Mohammed Fawzan - Coding, Art</li><li>Muhammad Azaan - Coding</li><li>Diego Maatouq - Music, Art</li><li>Risk of Rain (Gearbox) - Gameplay</li><li>Balls (danidev) - Mechanics</li><li>Legend of Zelda (Nintendo) - Art Direction</li><li>Rain World (Videocult)- Dynamic Music Interactions</li><li>In Stars And Time (insertdisk5) - Lore</li><li>GDquest,&nbsp;GodotAcademy.io&nbsp; - Code snippets</li><li>SKETCHFAB - Some 3d models</li><li>Kenney.nl - effects</li><li>A certain piece of dialogue that reveals itself after&nbsp;the ingame-credits...</li><li>You - for playing!</li></ul><p><br></p><p>Github Repository:<br><a href="https://github.com/vvvwiwvvv/IAlwaysBounceBack/tree/main">https://github.com/vvvwiwvvv/IAlwaysBounceBack/tree/main</a></p>

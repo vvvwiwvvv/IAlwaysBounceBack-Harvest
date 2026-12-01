@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b1xhhb0kvewgi"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bqvgvymnyscsa" path="res://enemies/bat/bat_model.glb" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/death_fog.tscn" id="3"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+
+[node name="Bat" type="CharacterBody3D" unique_id=1368496918]
+script = ExtResource("1")
+kind = 2
+max_health = 10.0
+move_speed = 4.6
+acceleration = 3.0
+damage = 8.0
+attack_cooldown = 1.2
+points = 6
+flying = true
+hover_height = 2.6
+dive_distance = 7.0
+fog_scene = ExtResource("3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1956466375]
+shape = SubResource("shape")
+
+[node name="Model" parent="." unique_id=2059356857 instance=ExtResource("2")]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://u3pktuqn8vjh"]
+
+[ext_resource type="Script" uid="uid://cmqj7yysiipk2" path="res://scripts/cannon.gd" id="1_pxhkx"]
+[ext_resource type="PackedScene" uid="uid://xnp1rkmkwkop" path="res://cannon/Files.fbx" id="2_yjxeu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mqypj"]
+radius = 1.3630202
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wq7lk"]
+radius = 2.7613237
+
+[node name="Cannon" type="CharacterBody3D" unique_id=725831289]
+script = ExtResource("1_pxhkx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1084833759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1802719, 0)
+shape = SubResource("SphereShape3D_mqypj")
+
+[node name="Files" parent="." unique_id=2055392553 instance=ExtResource("2_yjxeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.4252625, 0, 0.038290977, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2065494877]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1943657917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38698745, 1.4240539, 0)
+shape = SubResource("SphereShape3D_wq7lk")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="Files"]

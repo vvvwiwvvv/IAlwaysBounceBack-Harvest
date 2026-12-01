@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cqrehmoovmoqs"]
+
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Attack.res" id="1_4m8p4"]
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Death.res" id="2_nq7tr"]
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Relax.res" id="3_3u6vk"]
+[ext_resource type="Animation" uid="uid://bkwh7r7s2lq33" path="res://enemies/goblinBoss/animations/Spin.res" id="4_k73xe"]
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Stomp.res" id="5_hjek1"]
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Summon.res" id="6_qgy42"]
+[ext_resource type="Animation" path="res://enemies/goblinBoss/animations/Walking.res" id="7_ssnqs"]
+
+[resource]
+_data = {
+&"Attack": ExtResource("1_4m8p4"),
+&"Death": ExtResource("2_nq7tr"),
+&"Relax": ExtResource("3_3u6vk"),
+&"Spin": ExtResource("4_k73xe"),
+&"Stomp": ExtResource("5_hjek1"),
+&"Summon": ExtResource("6_qgy42"),
+&"Walking": ExtResource("7_ssnqs")
+}

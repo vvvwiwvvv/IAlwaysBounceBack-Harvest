@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://3aaev1spmmyj"]
+
+[ext_resource type="Script" uid="uid://cyomch2tpuwa2" path="res://scripts/effervescence.gd" id="1_8imcp"]
+[ext_resource type="QuadMesh" uid="uid://crss3jfsf1ppf" path="res://resources/spirit/trail_mote_mesh.tres" id="2_cgq8u"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqypj"]
+lifetime_randomness = 0.7
+emission_shape = 1
+emission_sphere_radius = 0.65
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 0.59999996
+initial_velocity_max = 0.59999996
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wq7lk"]
+
+[node name="Effervescence" type="Node3D" unique_id=2041672329]
+script = ExtResource("1_8imcp")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=2038296518]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+lifetime = 3.1999999999999997
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_mqypj")
+draw_pass_1 = ExtResource("2_cgq8u")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=85224835]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1641003675]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("SphereShape3D_wq7lk")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

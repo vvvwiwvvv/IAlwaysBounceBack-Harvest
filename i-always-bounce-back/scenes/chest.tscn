@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cdkrtjb4vk6pv"]
+
+[ext_resource type="Script" uid="uid://cjaj6qukb7tgn" path="res://scripts/chestmodel.gd" id="1_yue2o"]
+[ext_resource type="PackedScene" uid="uid://fvflt2yafuiy" path="res://chest/chestred.fbx" id="2_yhylo"]
+[ext_resource type="PackedScene" uid="uid://dfoxmrulve55m" path="res://chest/chestgreen.fbx" id="3_w02o5"]
+[ext_resource type="PackedScene" uid="uid://edg3hcikdt7t" path="res://chest/chestblue.fbx" id="4_ilhio"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wq7lk"]
+radius = 1.0653765
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yue2o"]
+radius = 2.3703203
+
+[node name="Chest" type="CharacterBody3D" unique_id=584482178]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+script = ExtResource("1_yue2o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1843250158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9098686, 0)
+shape = SubResource("SphereShape3D_wq7lk")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=841001531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.0382776, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1404117209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.838434, 0)
+shape = SubResource("SphereShape3D_yue2o")
+
+[node name="chestred" parent="." unique_id=1462588924 instance=ExtResource("2_yhylo")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="chestgreen" parent="." unique_id=651936027 instance=ExtResource("3_w02o5")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="chestblue" parent="." unique_id=1411429697 instance=ExtResource("4_ilhio")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="chestred"]
+[editable path="chestgreen"]
+[editable path="chestblue"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dqyle3h1jhwit"]
+
+[ext_resource type="Script" uid="uid://bmixle2y6vx3p" path="res://scripts/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="PackedScene" uid="uid://dm332spdeifag" path="res://ui/items/mushroom.glb" id="2_0bdi0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wq7lk"]
+radius = 0.65478516
+height = 1.7453613
+
+[node name="Mushroom" type="Node3D" unique_id=1572640077]
+script = ExtResource("1_0bdi0")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1216355328 instance=ExtResource("2_0bdi0")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1923649751]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=764754133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7869873, 0)
+shape = SubResource("CapsuleShape3D_wq7lk")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

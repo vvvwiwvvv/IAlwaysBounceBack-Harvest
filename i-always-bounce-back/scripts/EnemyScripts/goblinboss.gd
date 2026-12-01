@@ -1,0 +1,153 @@
+extends "res://scripts/enemy.gd"
+
+signal SummonBats
+signal Stomps(Position: Vector3)
+signal HurtPlayer(Amount: float)
+
+enum State {Chase, Rest, Summon, Spin, Stomp}
+
+var CurrentState := State.Chase
+@export var RandomTimer = 10.0
+@export var RestTime = 3.0
+@export var StompTime = 0.6
+@export var SpinTime = 3.0
+@export var SpinSpeed = 9.0
+@export var SpinDamage = 20.0
+@export var BounceDamage = 15.0
+var CoolDown = RandomTimer
+var StateTimer = 0.0
+
+var NormalSpeed = 0.0
+var NormalDamage = 0.0
+var NormalRange = 0.0
+var NormalCooldown = 0.0
+
+
+func _ready() -> void:
+	game.start_bar()
+	super()
+	kind = 3
+	CoolDown = RandomTimer
+	print("el boss has el spawned")
+	_animation.play("Walking")
+
+
+func _physics_process(delta: float) -> void:
+	if dead:
+		super(delta)
+		return
+
+	match CurrentState:
+		State.Chase:
+			super(delta)
+			if _attack_timer == attack_cooldown:
+				_animation.play("Attack")
+				_animation.queue("Walking")
+			CoolDown -= delta
+			if CoolDown <= 0.0:
+				print("RAHHH CHAAARGE")
+				CoolDown = RandomTimer
+				SaveStats()
+				var attack = SpecialAttack()
+				if attack == "Stomp":
+					Stomp()
+				elif attack == "Summon":
+					Summon()
+				elif attack == "Spin":
+					Spin()
+
+		State.Stomp:
+			super(delta)
+			StateTimer -= delta
+			if StateTimer <= 0.0:
+				Stomps.emit(global_position)
+				Rest()
+
+		State.Spin:
+			super(delta)
+			model.rotation.y += 25.0 * delta
+			model.position.y = 1.85
+			StateTimer -= delta
+			model.rotation.z = deg_to_rad(180.0)
+			if StateTimer <= 0.0:
+				model.position.y -= 1.85
+				model.rotation.y = 0.0
+				model.rotation.z = 0
+				_animation.play("Relax")
+				Rest()
+
+		State.Rest:
+			super(delta)
+			StateTimer -= delta
+			if StateTimer <= 0.0:
+				print("im back")
+				LoadStats()
+				CurrentState = State.Chase
+				_animation.play("Walking")
+
+
+func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes = false) -> bool:
+	
+	if CurrentState != State.Rest:
+		if _hurt_timer <= 0.0 and not game.player_vulnerable():
+			_hurt_timer = 0.5
+			print("haha nice try")
+			HurtPlayer.emit(BounceDamage)
+		return false
+	amount = amount * 2
+	game.update_bar(health-amount,max_health)
+	return super(amount, impulse, force, ignore_iframes)
+
+
+func SpecialAttack() -> String:
+	var attacks = ["Stomp", "Summon", "Spin"]
+	return attacks.pick_random()
+
+
+func SaveStats() -> void:
+	NormalSpeed = move_speed
+	NormalDamage = damage
+	NormalRange = attack_range
+	NormalCooldown = attack_cooldown
+
+
+func LoadStats() -> void:
+	move_speed = NormalSpeed
+	damage = NormalDamage
+	attack_range = NormalRange
+	attack_cooldown = NormalCooldown
+
+
+func Rest() -> void:
+	print("im tired")
+	CurrentState = State.Rest
+	StateTimer = RestTime
+	move_speed = 0.0
+	attack_range = 0.0
+	_animation.queue("Relax")
+
+
+func Stomp() -> void:
+	print("stomp")
+	CurrentState = State.Stomp
+	StateTimer = StompTime
+	move_speed = 0.0
+	attack_range = 0.0
+	_animation.play("Stomp")
+
+
+func Summon() -> void:
+	print("summon")
+	_animation.play("Summon")
+	SummonBats.emit()
+	Rest()
+
+
+func Spin() -> void:
+	print("spin")
+	CurrentState = State.Spin
+	StateTimer = SpinTime
+	move_speed = SpinSpeed
+	damage = SpinDamage
+	attack_cooldown = 0.5
+	_animation.play("Spin")
