@@ -11,10 +11,10 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_fra5j")
 
 [node name="Sketchfab_Scene" parent="." unique_id=1927703164 instance=ExtResource("2_r4jya")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.6821554, -0.22725849, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.6821554, 0.1531611, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1602893966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6821554, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6821554, 0.38041958, 0)
 collision_layer = 3
 collision_mask = 3
 

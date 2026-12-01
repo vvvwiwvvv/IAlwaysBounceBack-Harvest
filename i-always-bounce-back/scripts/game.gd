@@ -272,7 +272,7 @@ func _apply_stats() -> void:
 	var stats= manager.stats
 	
 	_player.speed_multiplier = max(0,stat_value(Stat.SPEED) * stats.get("speed_mult",1))
-	_ability.damage = (stat_value(Stat.DAMAGE) + stats.get("damage",0)) * stats.get("damage_mult",1) + manager.sprees
+	_ability.damage = (stat_value(Stat.DAMAGE) + stats.get("damage",0)) * stats.get("damage_mult",1) + (manager.sprees)
 	style_mult = stat_value(Stat.STYLE) + stats.get("style",0)
 	
 	_ball.max_bounces = _ball_base_bounces+ stats.get("bounces",0)

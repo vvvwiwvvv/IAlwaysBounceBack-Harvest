@@ -54,7 +54,7 @@ func one_off(item:Dictionary): #one off can stay unstacked so remmeber not do do
 				game.health = 50
 				game.glassed = true
 				game.health_changed.emit(game.health, game.max_health)
-			"shureikens":
+			"shureiken":
 				_spawn_shureiken()
 			"shield":
 				_spawn_shield()
@@ -89,7 +89,8 @@ var repeated_effects = ["pierce","earthquake_on_land","revive","slow_and_steady"
 "stalwart_shield","cursed","greed","close_call","thorns","heal_on_hit","explode_bounce","chain_bolt","fire_debuff",
 "ice_debuff","speed_hit","auto_bounce","confuse","heal","time_stop","armour_pierce","crit","keybrand","q_nuke",
 "sporebound","spree","energiser"]
-#spree,keybrand,crit,closecall
+#spree,,,closecall,shureikens
+
 func repeated(item:Dictionary): #just binds functions bcus persistent should stack effect value
 		match item.effect:
 			"damage_trail":
@@ -217,8 +218,9 @@ func _slow_and_steady(delta):
 		timer = 0
 var sprees = 0
 func _spree(_x,killed):
+	print(sprees)
 	if killed:
-		sprees+=effects["spree"].count
+		sprees+=effects["spree"].count*3
 		game._apply_stats()
 func __spree():
 	sprees=0
@@ -260,8 +262,9 @@ const shureiken_scene = preload("res://scenes/shureiken.tscn")
 func _spawn_shureiken():
 	game.sound(_cut)
 	var shuriken = shureiken_scene.instantiate()
-	shuriken.global_position = player.global_position
 	player.add_child(shuriken)
+	shuriken.setup(stats.get("damage_mult",1)*5)
+	shuriken.global_position = player.global_position
 func _energiser():
 	
 	if game.q_active:
@@ -303,7 +306,9 @@ func _sporebound(enemy):
 	
 func _close_call(enemy,_y):
 	var r = game.health/game.max_health
+	await get_tree().physics_frame
 	enemy.take_hit(0.5/(r),Vector3(0,0,0),0,true)
+	
 func _greed(_enemy):
 	game.points+=effects["greed"].value*effects["greed"].count
 	game.style+=effects["greed"].value*effects["greed"].count

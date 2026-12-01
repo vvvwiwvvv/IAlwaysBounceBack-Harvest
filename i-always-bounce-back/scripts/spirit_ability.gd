@@ -292,15 +292,15 @@ func _begin_transform_in() -> void:
 	_player.velocity = Vector3.ZERO
 	kills_this_flight = 0
 	dashes_left = max(dashes_left-1,0) #so no negative, thought idk if it makes a diff
-	var max =1
+	var vmax =1
 	if manager.effects.has("overcharge"):
-		max = manager.effects["overcharge"].value
+		vmax = manager.effects["overcharge"].value
 		var r = clamp(overcharge_hold / overcharge_time, 0.0, 1.0)
 		overcharge_mult = lerp(1.0,max,r)
 	
 	ball.damage = damage*overcharge_mult
 	overcharge_hold=0
-	overcharge_mult =0
+	overcharge_mult =1
 	ball.prepare(launch_origin(), locked_level)
 	_play_transform_effects(launch_origin())
 	_set_state(State.TRANSFORM_IN)
@@ -444,7 +444,7 @@ func cancel() -> void:
 	if state == State.IDLE:
 		return
 	overcharge_hold=0
-	overcharge_mult=0
+	overcharge_mult=1
 	_stop_charge_effects()
 	charge = 0.0
 	level = 0.0

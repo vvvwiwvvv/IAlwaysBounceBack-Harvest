@@ -1,8 +1,8 @@
 extends Node3D
 
-@export var speed = 15
+@export var speed = 3
 
-var damage = 0
+var damage = 5
 func setup(dmg):
 	damage = dmg
 	
