@@ -1091,7 +1091,6 @@ sell = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1291677961]
 layer = 4
-visible = false
 script = ExtResource("28_qouja")
 
 [node name="Root" type="Control" parent="GameOver" unique_id=333351333]
@@ -1103,6 +1102,7 @@ offset_bottom = 40.0
 [node name="hand2" type="Sprite2D" parent="GameOver/Root" unique_id=1272380641]
 texture_filter = 1
 position = Vector2(576, 322)
+rotation = -0.5662256
 scale = Vector2(2.564265, 2.564265)
 texture = ExtResource("36_nepv3")
 
@@ -1192,6 +1192,7 @@ vertical_alignment = 1
 [node name="Timer" type="Timer" parent="GameOver/Root" unique_id=1930811109]
 
 [node name="Dim" type="ColorRect" parent="GameOver" unique_id=1713063867]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -24,7 +24,7 @@ var items: Array = [{
 		"rarity": 2,
 		"effect":"energiser",
 		"effect_value": 5,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/energizer.png",
 	},{
 		"id": "wrath",
 		"name": "Wrath",
@@ -32,7 +32,7 @@ var items: Array = [{
 		"rarity": 0,
 		"damage":10,
 		"damage_mult":1.2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/wrath.png"
 	},{
 		"id": "ambrosia",
 		"name": "Ambrosia",
@@ -46,7 +46,7 @@ var items: Array = [{
 		"combo_mult":1.2,
 		"charge_power_mult":1.2,
 		"style_mult":1.2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/ambrosia.png",
 	},{
 		"id": "spree",
 		"name": "Spree",
@@ -54,7 +54,7 @@ var items: Array = [{
 		"rarity": 1,
 		"effect":"spree",
 		"effect_value":1,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/spree.png"
 	},{
 		"id": "cursed",
 		"name": "Cursed",
@@ -62,7 +62,7 @@ var items: Array = [{
 		"rarity": 0,
 		"effect":"cursed",
 		"effect_value":1,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/cursed.png"
 	},{
 		"id": "greed",
 		"name": "Greed",
@@ -70,7 +70,7 @@ var items: Array = [{
 		"rarity": 0,
 		"effect":"greed",
 		"effect_value":2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/greedy.png"
 	},{
 		"id": "stalwart_shield",
 		"name": "Stalwart Shield",
@@ -78,7 +78,7 @@ var items: Array = [{
 		"rarity": 0,
 		"effect":"stalwart_shield",
 		"effect_value":3,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/stalwart_shield.png"
 	},{
 		"id": "crit",
 		"name": "D20",
@@ -86,7 +86,7 @@ var items: Array = [{
 		"rarity": 1,
 		"effect":"crit",
 		"effect_value":1,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/d20.png"
 	},{
 		"id": "keybrand",
 		"name": "Keybrand",
@@ -94,7 +94,7 @@ var items: Array = [{
 		"rarity": 1,
 		"effect":"keybrand",
 		"effect_value":2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/keybrand.png"
 	},{
 		"id": "slow_and_steady",
 		"name": "Slow and Steady",
@@ -105,7 +105,7 @@ var items: Array = [{
 		"charge_power_mult": 0.5,
 		"effect":"slow_and_steady",
 		"effect_value":1,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/slow_and_steady.png"
 	},{
 		"id": "armour_pierce",
 		"name": "Armour Piercing",
@@ -120,7 +120,7 @@ var items: Array = [{
 		"desc": "x2 Health",
 		"rarity": 0,
 		"health_mult":2,
-		"icon": "res://ui/items/damdage.png",
+		"icon":"res://ui/items/healthy.png"
 	},   {
 		"id": "sluggish",
 		"name": "Sluggish",
@@ -129,14 +129,14 @@ var items: Array = [{
 		"restitution_mult": 0.5,
 		"rarity": 0,
 		"health": 200,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/sluggish.png"
 	},{
 		"id": "stylish",
 		"name": "Stylish Glasses",
 		"desc": "Sick glasses, thats pretty stylish. 1.5x style",
 		"rarity": 0,
 		"style_mult": 1.5,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/stylish.png"
 	},
 		{
 		"id": "faster",
@@ -146,7 +146,7 @@ var items: Array = [{
 		"speed_mult": 2,
 		"cooldown_mult": 0.75,
 		"draw_mult":0.75,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/in_a_rush.png"
 	},	{
 		"id": "revive",
 		"name": "Deux ex machina",
@@ -310,7 +310,7 @@ var items: Array = [{
 		"name": "Grimoire of Protection",
 		"desc": "Summons a magical barrier that will deflect damage every so often",
 		"rarity": 0,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/forcefield.png",
 		"effect": "shield",
 		"effect_value": 1 #no of shields
 	},
@@ -354,7 +354,7 @@ var items: Array = [{
 		"name": "Thyme Brew",
 		"desc": "Halves dash cooldown",
 		"cooldown_mult": 0.5,
-		"rarity":1,
+		"rarity":0,
 		"icon": "res://ui/items/damdage.png",
 	},		{
 		"id": "fast_charge",
@@ -419,7 +419,7 @@ var items: Array = [{
 		"name": "Thorns",
 		"desc": "Enemies take damage when hurting you",
 		"rarity": 0,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/thorns.png",
 		"effect": "thorns",
 		"effect_value": 1.0,
 	},

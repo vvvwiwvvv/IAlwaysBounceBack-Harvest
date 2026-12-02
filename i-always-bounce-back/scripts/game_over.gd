@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var game = $".."
 var rot = TAU/60
+var rot2 = TAU*32.0/(360*60.0)
 var on = true
 var to_reset = 60
 var ticks = 0
@@ -25,10 +26,10 @@ func _on_timer_timeout() -> void:
 	on=not on
 	$AudioStreamPlayer.play()
 	$Root/hand.rotation += rot
+	$Root/hand2.rotation += rot2
 	ticks+=1
 	if ticks == to_reset:
 		$AudioStreamPlayer.stream = load("res://audio/tick_done.mp3")
-		$Root/hand2.rotation += rot
 		rot = 0
 		$AudioStreamPlayer.play()
 		create_tween().tween_property($AudioStreamPlayer, "volume_db", -80.0, 2.0)
