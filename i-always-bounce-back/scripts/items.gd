@@ -58,7 +58,7 @@ var items: Array = [{
 	},{
 		"id": "cursed",
 		"name": "Cursed",
-		"desc": "gain double points, but receive double damage",
+		"desc": "Gain double points and style, but receive double damage",
 		"rarity": 0,
 		"effect":"cursed",
 		"effect_value":1,
@@ -82,7 +82,7 @@ var items: Array = [{
 	},{
 		"id": "crit",
 		"name": "D20",
-		"desc": "1/20 change to critically hit",
+		"desc": "1/20 chance to critically hit",
 		"rarity": 1,
 		"effect":"crit",
 		"effect_value":1,
@@ -166,7 +166,7 @@ var items: Array = [{
 	},	{
 		"id": "sporebound",
 		"name": "Sporebound",
-		"desc": "Vanquised foes leave behind toxic fungi",
+		"desc": "Vanquished foes leave behind toxic spores",
 		"effect": "sporebound",
 		"effect_value": 1,
 		"rarity": 1,
@@ -174,7 +174,7 @@ var items: Array = [{
 	},	{
 		"id": "close_call",
 		"name": "Close Call",
-		"desc": "Deal more damage the close to death you are",
+		"desc": "Deal more damage the closer to death you are",
 		"effect": "close_call",
 		"effect_value" : 1,
 		"rarity": 0,
@@ -227,7 +227,7 @@ var items: Array = [{
 	{
 		"id": "overcharge",
 		"name": "ULTRAKILL",
-		"desc": "Charging beyond limits adds to damage",
+		"desc": "Charging beyond limits multiplies damage",
 		"rarity": 1,
 		"icon": "res://ui/items/ultrakill.png",
 		"effect": "overcharge",
@@ -247,7 +247,7 @@ var items: Array = [{
 	{
 		"id": "damage_trail",
 		"name": "Effervescence",
-		"desc": "Your trail leaves damageing sparks",
+		"desc": "Your spririt leaves damaging sparks",
 		"rarity": 1,
 		"icon": "res://ui/items/effervescence.png",
 		"effect": "damage_trail",
@@ -299,7 +299,7 @@ var items: Array = [{
 	{
 		"id": "more_restitution",
 		"name": "Rubber ball",
-		"desc": "Bounce higher and faster ",
+		"desc": "Bounce higher and faster",
 		"rarity": 0,
 		"restitution_mult": 1.5,
 		"charge_power_mult": 1.5,
@@ -374,7 +374,7 @@ var items: Array = [{
 	},		
 	{	"id": "confusion_q",
 		"name": "Confusion",
-		"desc": "Confuse enemies on (Q)",
+		"desc": "Press Q to confuse enemies",
 		"rarity": 2,
 		"icon": "res://ui/items/damdage.png",
 		"effect": "confuse",

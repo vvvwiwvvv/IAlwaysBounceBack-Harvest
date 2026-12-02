@@ -89,7 +89,7 @@ var repeated_effects = ["pierce","earthquake_on_land","revive","slow_and_steady"
 "stalwart_shield","cursed","greed","close_call","thorns","heal_on_hit","explode_bounce","chain_bolt","fire_debuff",
 "ice_debuff","speed_hit","auto_bounce","confuse","heal","time_stop","armour_pierce","crit","keybrand","q_nuke",
 "sporebound","spree","energiser"]
-#spree,,,closecall,shureikens
+
 
 func repeated(item:Dictionary): #just binds functions bcus persistent should stack effect value
 		match item.effect:
