@@ -19,7 +19,8 @@ signal enemy_died(enemy:Node)
 signal damage_player_s(amount: float, source: Node)
 
 var revive = true
-var current_island = 0 #0 forest 2 ice 3 volcano
+var current_island = 0 #0 forest 1 ice 2 volcano
+var boss_name = ["ELDER GOBLIN", "FORSAKEN YETI", "GRAND PHOENIX"]
 var threat = 0
 var run_time := 0.0
 var style = 0
@@ -54,7 +55,7 @@ var q_active = true
 @export var base_max_health := 100.0
 @export var base_speed_multiplier := 1.5
 @export var speed_per_level := 0.15
-@export var base_damage := 10.0
+@export var base_damage := 5.0
 @export var damage_per_level := 6.0
 @export var style_mult_per_level := 0.1
 @export var health_per_level := 50
@@ -293,7 +294,7 @@ func _apply_stats() -> void:
 	
 	
 	var mult:float = max_health
-	max_health = int(stat_value(Stat.HEALTH)) + stats.get("health",0)
+	max_health = (int(stat_value(Stat.HEALTH)) + stats.get("health",0)) * stats.get("health_mult",1)
 	health *= max_health  / mult
 	health_changed.emit(health,max_health)
 
@@ -351,6 +352,7 @@ func start_bar()->void:
 	$HUD/Root/WaveLabel.visible =false
 	$HUD/Root/EnemiesLabel.visible =false
 	$HUD/Root/BossBar/TextureProgressBar.value = 100
+	$HUD/Root/BossBar/Label.text = boss_name[current_island]
 func stop_bar()->void:
 	await create_tween().tween_property($HUD/Root/BossBar,"position",Vector2(0,-114),0.3).finished
 	$HUD/Root/BossBar.visible = false
@@ -490,7 +492,7 @@ func _on_enemy_died(enemy: Node) -> void:
 		_:
 			pass
 	if enemy.is_boss(): 
-		spawn_portal(enemy.position)
+
 		stop_bar()
 		style_popup.emit("Boss killed! +10")
 	else:
@@ -501,16 +503,7 @@ func _on_enemy_died(enemy: Node) -> void:
 
 	enemies_changed.emit(_queue.size() + alive)
 	
-const cannon = preload("res://scenes/cannon.tscn")
-func spawn_portal(pos)->void: #BIOME CHANGE
-	var canon = cannon.instantiate()
-	_world.add_child(canon)
-	canon.entered.connect(increment_island)
-	canon.position = pos
-	
-func increment_island(_pos,_angle)->void: #pos and angle of cannon 
-	var island_to_go_to = min(3,current_island + 1) #do smth with this
-	print(0)
+
 
 func parry(amount:float, source: Node)->void:
 	$HUD/Parry.visible = true
@@ -619,7 +612,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEY_0 and debug:
 			spawn_chest(_player.position + Vector3(0,10,0), 2)
 		if event.physical_keycode == KEY_7 and debug:
-			spawn_portal(_player.position + Vector3(0,10,0))
+			pass
 		if event.physical_keycode == KEY_J and debug:
 			points = 9999999999
 		if event.physical_keycode == KEY_H and debug:
@@ -628,6 +621,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			damage_player(10,null)
 		if event.physical_keycode == KEY_G and debug: # -------------------------------------------------------------
 					q_up()
+		if event.physical_keycode == KEY_1 and debug: # -------------------------------------------------------------
+					_spawn(0)
+		if event.physical_keycode == KEY_2 and debug: # -------------------------------------------------------------
+					_spawn(3)
 	if event.is_action_pressed("inventory"):
 		set_inventory_open(not inventory_open)
 const s2 = preload("res://audio/activate.mp3")
@@ -635,8 +632,6 @@ const _rewind = preload("res://audio/rewind.mp3")
 func q():
 	
 	q_action.emit()
-
-
 
 const s1 = preload("res://audio/refresh.mp3")
 func q_up():

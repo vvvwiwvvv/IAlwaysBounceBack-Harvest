@@ -100,6 +100,12 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 8
 shadow_color = Color(0.18039216, 0.18039216, 0.18039216, 0.38039216)
 
+[sub_resource type="LabelSettings" id="LabelSettings_mqypj"]
+font_size = 46
+font_color = Color(0, 0.5646622, 0.35361102, 1)
+outline_size = 8
+outline_color = Color(0, 0.1744625, 0.08930399, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wq7lk"]
 texture = ExtResource("19_5newe")
 
@@ -143,7 +149,6 @@ slime_scene = ExtResource("2")
 goblin_scene = ExtResource("3")
 bat_scene = ExtResource("4")
 goblinboss_scene = ExtResource("2_05nbr")
-base_damage = 5.0
 
 [node name="Music3" type="AudioStreamPlayer" parent="." unique_id=1492405853]
 stream = ExtResource("5_oaba0")
@@ -523,6 +528,8 @@ H-SET STYLE TO 999999
 9-SPAWN RARE CHEST
 0-SPAWN LEGENDARY CEHST
 7-SPAWN CANNON
+1-SPAWN SLIME
+2-SPAWN GOBLINBOSS
 G-REFRESH COOLDOWNS
 (SHOP MAY BE OPENED AT ANY TIME)"
 
@@ -542,6 +549,16 @@ offset_bottom = 51.0
 scale = Vector2(2.3625863, 2.3625863)
 texture_under = ExtResource("30_0sl42")
 texture_progress = ExtResource("31_oaba0")
+
+[node name="Label" type="Label" parent="HUD/Root/BossBar" unique_id=1464148839]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 22.0
+offset_right = 690.0
+offset_bottom = 62.0
+text = "ELDER GOBLIN"
+label_settings = SubResource("LabelSettings_mqypj")
+horizontal_alignment = 1
 
 [node name="Inventory" type="CanvasLayer" parent="." unique_id=604813335]
 script = ExtResource("19_37s47")
@@ -1091,6 +1108,7 @@ sell = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1291677961]
 layer = 4
+visible = false
 script = ExtResource("28_qouja")
 
 [node name="Root" type="Control" parent="GameOver" unique_id=333351333]
@@ -1192,7 +1210,6 @@ vertical_alignment = 1
 [node name="Timer" type="Timer" parent="GameOver/Root" unique_id=1930811109]
 
 [node name="Dim" type="ColorRect" parent="GameOver" unique_id=1713063867]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

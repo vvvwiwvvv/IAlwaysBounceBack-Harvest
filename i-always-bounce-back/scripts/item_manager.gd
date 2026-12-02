@@ -336,7 +336,8 @@ func _crit(enemy,_y):
 func _armour_pierce(enemy,_y):
 	if enemy.is_boss():
 		game.sound(_click)
-		enemy.take_hit(game.stat_value(1)*0.1*effects["armour_pierce"].count,Vector3(0,0,0),0,true)
+		enemy.take_hit(game.stat_value(1)*effects["armour_pierce"].count,Vector3(0,0,0),0,true)
+		
 func _thorns(amount,src):
 	if src:
 		src.take_hit(amount*effects["thorns"].count,Vector3(0,0,0),0,true)

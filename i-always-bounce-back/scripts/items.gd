@@ -13,7 +13,6 @@ func get_items(rarity=-1)->Array:
 #one offs: shureikens,shield 
 #effects, glass_cannon,chain_bolt,explode_bounce,shureikens,auto_bounce,trail_damage,overcharge,fire_debuff,ice_debuff
 #heal_on_hit
-#todo #parry kb stat
 
 
 

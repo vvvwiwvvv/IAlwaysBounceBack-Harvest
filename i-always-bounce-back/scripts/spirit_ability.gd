@@ -296,7 +296,7 @@ func _begin_transform_in() -> void:
 	if manager.effects.has("overcharge"):
 		vmax = manager.effects["overcharge"].value
 		var r = clamp(overcharge_hold / overcharge_time, 0.0, 1.0)
-		overcharge_mult = lerp(1.0,max,r)
+		overcharge_mult = lerp(1.0,vmax,r)
 	
 	ball.damage = damage*overcharge_mult
 	overcharge_hold=0
