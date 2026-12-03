@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_0s3qi"]
 [ext_resource type="PackedScene" uid="uid://qphs3n0aliwl" path="res://enemies/ice_bat/icebat.fbx" id="2_x1g1w"]
+[ext_resource type="Texture2D" uid="uid://cudbx0y2daexa" path="res://enemies/ice_bat/icebat_0.png" id="3_x1g1w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xybwa"]
+albedo_texture = ExtResource("3_x1g1w")
+texture_filter = 0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wq7lk"]
 radius = 0.82230985
@@ -26,6 +31,9 @@ transform = Transform3D(0.45362785, 0.8909218, -0.021913018, -0.89104074, 0.4538
 
 [node name="wing4" parent="Model/everythang" index="1" unique_id=1163630664]
 transform = Transform3D(0.42286825, -0.90615755, 0.007800549, 0.9060431, 0.4226279, -0.021713566, 0.016379183, 0.016249612, 0.99973375, -0.125, 0.125, 0)
+
+[node name="beveled_cuboid_1" parent="Model/everythang" index="3" unique_id=725472645]
+material_override = SubResource("StandardMaterial3D_xybwa")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=954279308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.330752, 0)
