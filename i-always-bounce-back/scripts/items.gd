@@ -116,9 +116,9 @@ var items: Array = [{
 	}, {
 		"id": "healthy",
 		"name": "Healthy",
-		"desc": "x2 Health",
+		"desc": "x1.1 Health (multiplicative!)",
 		"rarity": 0,
-		"health_mult":2,
+		"health_mult":1.1,
 		"icon":"res://ui/items/healthy.png"
 	},   {
 		"id": "sluggish",
@@ -161,7 +161,7 @@ var items: Array = [{
 		"rarity": 2,
 		"effect": "q_nuke",
 		"effect_value":5,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/nuclear_strike.png"
 	},	{
 		"id": "sporebound",
 		"name": "Sporebound",
@@ -192,7 +192,7 @@ var items: Array = [{
 		"name": "Pure Spirit",
 		"desc": "Pierce straight through enemies",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/pure_spirit.png",
 		"effect": "pierce",
 		"effect_value": 1, #pierces
 	},
@@ -201,7 +201,7 @@ var items: Array = [{
 		"name": "Stopwatch",
 		"desc": "Press (Q) to slow down time for 10 seconds",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/stopwatch.png",
 		"effect": "time_stop",
 		"effect_value": 10, #secods
 	},
@@ -210,7 +210,7 @@ var items: Array = [{
 		"name": "Restoration Prayer",
 		"desc": "Press (Q) to regain half your max HP, only 3 uses",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon":"res://ui/items/restoration.png",
 		"effect": "heal",
 		"effect_value": 3 #uses left
 	},
@@ -219,7 +219,7 @@ var items: Array = [{
 		"name": "Ground Pound",
 		"desc": "Lose all air dashes, but landing creates an AOE earthquake",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/groundpound.png",
 		"effect": "earthquake_on_land",
 		"effect_value": 10, #no of rocks
 	},
@@ -338,7 +338,7 @@ var items: Array = [{
 		"rarity": 2,
 		"damage":10,
 		"damage_mult": 5,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/glass_cannon.png",
 		"effect": "glass",
 	},
 		{
@@ -354,7 +354,7 @@ var items: Array = [{
 		"desc": "Halves dash cooldown",
 		"cooldown_mult": 0.5,
 		"rarity":0,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/thyme.png"
 	},		{
 		"id": "fast_charge",
 		"name": "Quick Charge",
@@ -367,7 +367,7 @@ var items: Array = [{
 		"name": "Vampirism",
 		"desc": "Steal the lifeforce of vanquished foes",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/vampirism.png",
 		"effect": "heal_on_hit",
 		"effect_value": 3.0,
 	},		
@@ -375,7 +375,7 @@ var items: Array = [{
 		"name": "Confusion",
 		"desc": "Press Q to confuse enemies",
 		"rarity": 2,
-		"icon": "res://ui/items/damdage.png",
+		"icon": "res://ui/items/confusion.png",
 		"effect": "confuse",
 		"effect_value": 5.0,
 		

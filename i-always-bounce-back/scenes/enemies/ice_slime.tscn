@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d3yxsmm7qn6u3"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_461ts"]
+[ext_resource type="PackedScene" uid="uid://cmcj4a2jvis3g" path="res://enemies/ice_slime/snowguy.fbx" id="2_mbpat"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_461ts"]
+height = 1.7392578
+
+[node name="IceSlime" type="CharacterBody3D" unique_id=996467410]
+script = ExtResource("1_461ts")
+kind = 6
+max_health = 40.0
+move_speed = 4.0
+damage = 15.0
+attack_cooldown = 0.5
+points = 8
+hops = true
+hop_velocity = 7.0
+hop_interval = 0.1
+falls_on_death = true
+
+[node name="Model" parent="." unique_id=1443060257 instance=ExtResource("2_mbpat")]
+transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793575662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9838474, 0)
+shape = SubResource("CapsuleShape3D_461ts")

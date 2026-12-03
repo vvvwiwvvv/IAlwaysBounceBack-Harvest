@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cil0bayfu3tbf"]
+
+[ext_resource type="Environment" path="res://resources/environment.tres" id="1_3y3qd"]
+[ext_resource type="Material" uid="uid://drbyxm3itr1yd" path="res://resources/water_material.tres" id="2_r033f"]
+[ext_resource type="PackedScene" uid="uid://bh1c61boqhkgt" path="res://scenes/player.tscn" id="3_46psl"]
+[ext_resource type="Script" uid="uid://y8vuhvkxrmot" path="res://scripts/item_manager.gd" id="4_vej0p"]
+[ext_resource type="PackedScene" uid="uid://ccb56xp6hi1re" path="res://scenes/game.tscn" id="5_cixwe"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ifjll"]
+size = Vector2(6000, 6000)
+
+[node name="SnowBiome" type="Node3D" unique_id=734052891]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=819502635]
+environment = ExtResource("1_3y3qd")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=84453849]
+transform = Transform3D(0.86602473, 5.9604645e-08, 0.5000012, 0.38301092, 0.6428168, -0.66339225, -0.32140923, 0.76602006, 0.55669516, 0, 20, 0)
+light_angular_distance = 1.2
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 140.0
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=900342799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+material_override = ExtResource("2_r033f")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ifjll")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=853724786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.2, 14.9)
+
+[node name="Player" parent="." unique_id=1286356038 instance=ExtResource("3_46psl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.2, 14.9)
+
+[node name="ItemManage" type="Control" parent="Player" unique_id=488452639]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_vej0p")
+
+[node name="Game" parent="." unique_id=1181334870 instance=ExtResource("5_cixwe")]
+
+[editable path="Player"]

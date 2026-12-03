@@ -1,16 +1,16 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bl4m8dx2n75yp"]
 
-[ext_resource type="ArrayMesh" path="res://terrain/forest.obj" id="1"]
+[ext_resource type="ArrayMesh" uid="uid://bqbqsx0g5omxd" path="res://terrain/forest.obj" id="1"]
 [ext_resource type="Material" path="res://resources/terrain_material.tres" id="2"]
 [ext_resource type="Shape3D" path="res://terrain/forest_shape.res" id="3"]
 
-[node name="Terrain" type="StaticBody3D"]
+[node name="Terrain" type="StaticBody3D" unique_id=1851844842]
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1245325494]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
-mesh = ExtResource("1")
 material_override = ExtResource("2")
+mesh = ExtResource("1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=27925836]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 shape = ExtResource("3")

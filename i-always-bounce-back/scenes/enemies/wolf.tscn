@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://vvbl4on2psfx"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_jhhyp"]
+[ext_resource type="PackedScene" uid="uid://dr2wtn1ay6vjf" path="res://SnowBiomeme/WolfModel/Run (1).fbx" id="1_tjvk0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wq7lk"]
+radius = 0.5856018
+height = 1.1712036
+
+[node name="Wolf" type="CharacterBody3D" unique_id=1490619031]
+script = ExtResource("1_jhhyp")
+kind = 4
+max_health = 50.0
+move_speed = 7.0
+damage = 20.0
+attack_range = 2.0
+attack_cooldown = 0.75
+points = 5
+falls_on_death = true
+
+[node name="Model" parent="." unique_id=314375399 instance=ExtResource("1_tjvk0")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Model" index="0" unique_id=122385783]
+bones/0/position = Vector3(0.0001569101, 0.0062537696, 0.0002202293)
+bones/0/rotation = Quaternion(0.34289014, 0.008578805, -0.1436169, 0.9282926)
+bones/1/rotation = Quaternion(0.23350991, 0.099923804, 0.08708772, 0.9632778)
+bones/2/rotation = Quaternion(0.06555311, -0.00574476, -0.0026320706, 0.9978291)
+bones/3/rotation = Quaternion(0.13439289, -0.009076132, -0.00028458037, 0.9908866)
+bones/4/rotation = Quaternion(-0.27126086, -0.0048498865, 0.05137936, 0.9611213)
+bones/5/rotation = Quaternion(-0.4050913, -0.00016696416, -0.0010281554, 0.91427565)
+bones/7/rotation = Quaternion(-0.5014731, -0.4409504, 0.675027, -0.3137293)
+bones/8/rotation = Quaternion(0.19923976, 0.3617145, 0.19349602, 0.8899582)
+bones/9/rotation = Quaternion(0.13167886, -0.26944888, 0.22768143, 0.92640126)
+bones/10/rotation = Quaternion(0.034270316, 0.9661968, 0.19164485, -0.1690016)
+bones/11/rotation = Quaternion(0.07800344, 0.98509896, 0.0736188, 0.1344468)
+bones/12/rotation = Quaternion(-0.014483975, -2.528916e-07, -0.02462335, 0.9995919)
+bones/13/rotation = Quaternion(-0.14020334, -0.0045993654, 0.013660261, 0.99001783)
+bones/15/rotation = Quaternion(0.6412513, -0.35613793, 0.5921127, 0.3337143)
+bones/16/rotation = Quaternion(0.2504547, -0.20246807, -0.07076616, 0.94407165)
+bones/17/rotation = Quaternion(0.11902212, 0.10521476, -0.25835785, 0.95289814)
+bones/18/rotation = Quaternion(0.19949186, -0.13703214, 0.12139051, 0.9626472)
+bones/19/rotation = Quaternion(-0.043936823, 0.491909, -0.09780656, 0.86401916)
+bones/20/rotation = Quaternion(0.007365908, -5.9503293e-07, 0.020558452, 0.9997615)
+bones/21/rotation = Quaternion(-0.05838247, 0.00047040102, -0.05025999, 0.9970283)
+bones/23/rotation = Quaternion(0.0011553988, 0.6607084, 0.6724208, -0.33363655)
+bones/24/rotation = Quaternion(-0.95621055, -0.1231243, 0.13589916, 0.22810797)
+bones/25/rotation = Quaternion(0.7935847, 0.034685005, 0.056184955, 0.6048665)
+bones/26/rotation = Quaternion(0.15108684, 0.013947116, 0.059417497, 0.9866346)
+bones/28/rotation = Quaternion(-0.027722869, 0.5107868, 0.8510618, -0.11841583)
+bones/29/rotation = Quaternion(-0.9298016, 0.17405353, -0.03813442, 0.32205623)
+bones/30/rotation = Quaternion(0.9593977, 0.18733312, 0.15788683, 0.13976458)
+bones/31/rotation = Quaternion(0.22828618, 0.0604946, -0.062538646, 0.96969837)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1968827282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5897522, 0)
+shape = SubResource("CapsuleShape3D_wq7lk")
+
+[editable path="Model"]

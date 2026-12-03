@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 signal died(enemy: Node)
 
-@export_enum("Slime", "Goblin", "Bat") var kind := 0
+@export_enum("Slime", "Goblin", "Bat", "GoblinBoss","Wolf","iceBat","iceSlime","Yeti") var kind := 0
 @export var max_health := 20.0
 @export var move_speed := 3.0
 @export var acceleration := 6.0
@@ -131,7 +131,7 @@ func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes: 
 
 
 
-
+var cannon_scene=preload("res://scenes/cannon.tscn")
 
 func _die() -> void:
 	dead = true
@@ -144,6 +144,12 @@ func _die() -> void:
 	died.emit(self)
 	if randf() < 1:#0.05:
 		print()
+	if is_boss():
+		var cannon = cannon_scene.instantiate()
+		game._world.add_child(cannon)
+		cannon.global_position = global_position
+		cannon.entered.connect(game.cannon_entered)
+		
 
 var flash_col = Color(1.0, 0.08, 0.05, 0.55)
 var frost_col = Color(0.024, 0.631, 0.929, 0.55)

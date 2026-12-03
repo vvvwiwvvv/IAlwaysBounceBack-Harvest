@@ -24,3 +24,20 @@ fog_scene = ExtResource("3")
 shape = SubResource("shape")
 
 [node name="Model" parent="." unique_id=2059356857 instance=ExtResource("2")]
+
+[node name="Skeleton3D" parent="Model/Armature" parent_id_path=PackedInt32Array(2059356857, 329680015) index="0" unique_id=1602934559]
+bones/0/position = Vector3(0, -0.007400004, 0)
+bones/1/rotation = Quaternion(-0.028654926, 0.18848532, -0.6867176, 0.7014778)
+bones/2/rotation = Quaternion(-0.056015443, -0.016041048, 0.27483782, 0.9597235)
+bones/3/rotation = Quaternion(0.04121358, 0.059984986, 0.2647528, 0.96156603)
+bones/4/rotation = Quaternion(-0.028654926, -0.18848532, 0.6867176, 0.7014778)
+bones/5/rotation = Quaternion(-0.056015443, 0.016041048, -0.27483782, 0.9597235)
+bones/6/rotation = Quaternion(0.04121358, -0.059984986, -0.2647528, 0.96156603)
+bones/7/position = Vector3(0.1309921, -0.22739176, -0.087851465)
+bones/7/rotation = Quaternion(0.26196837, 0.08345512, 0.26575127, 0.9240044)
+bones/8/rotation = Quaternion(3.8433356e-08, 0.69088244, 0.72296715, 1.6451473e-08)
+bones/10/position = Vector3(-0.1309921, -0.22739176, -0.087851465)
+bones/10/rotation = Quaternion(0.26196837, -0.083455116, -0.26575127, 0.9240044)
+bones/11/rotation = Quaternion(2.5423756e-08, 0.69088244, 0.72296715, 3.637758e-08)
+
+[editable path="Model"]

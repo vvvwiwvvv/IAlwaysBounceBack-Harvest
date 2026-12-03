@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bomkx2naa0qxx"]
+
+[ext_resource type="PackedScene" uid="uid://dtcije606vg8w" path="res://SnowBiomeme/low-poly_snowball.glb" id="1_6tw0o"]
+
+[node name="Snowball" type="Node3D" unique_id=1734071983]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1450454198 instance=ExtResource("1_6tw0o")]

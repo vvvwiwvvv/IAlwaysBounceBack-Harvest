@@ -29,8 +29,17 @@ var music_volume = -14
 var sfx_volume = -8
 enum Stat {HEALTH, SPEED, DAMAGE, STYLE }
 var q_active = true
+
 @export var threat1 := 15
 @export var threat2 := 55
+@export var biome_terrains: Array[PackedScene] = [] 
+@export_group("Snow Biome")
+@export var wolf_scene: PackedScene
+@export var ice_spike_scene: PackedScene
+@export var snowball_scene: PackedScene
+@export var yeti_boss_scene: PackedScene
+@export var ice_bat_scene: PackedScene
+@export var ice_slime_scene: PackedScene
 
 @export_group("enemies")
 @export var slime_scene: PackedScene
@@ -122,6 +131,53 @@ var _world: Node3D
 
 @onready var sfx_bounce = preload("res://audio/bounce.mp3")
 @onready var sfx_explode = preload("res://audio/explode.mp3")
+
+
+	
+func change_biome(i: int) -> void:
+	if biome_terrains[i]:
+		var old_terrain = _world.get_node_or_null("Terrain")
+		if old_terrain :
+			old_terrain.queue_free()
+		var new_terrain: Node3D = biome_terrains[i].instantiate()
+		new_terrain.name = "Terrain"
+		_world.add_child(new_terrain)
+		var spawn = new_terrain.get_node_or_null("PlayerSpawn")
+		if spawn == null:
+				spawn = new_terrain.find_child("PlayerSpawn", true, false) #incase efail
+		_ability._begin_transform_in()
+		_player.global_position = spawn.global_position
+		_player.global_rotation = spawn.global_rotation
+		_player.velocity = Vector3(0,0,0)
+		for e in get_tree().get_nodes_in_group("enemies"):
+			e.queue_free()
+		for e in get_tree().get_nodes_in_group("chests"):
+			e.queue_free()
+		for e in get_tree().get_nodes_in_group("cannons"):
+			e.queue_free()
+		current_island = i
+		get_tree().paused = false #for cutscene if we have time
+		Engine.time_scale = 1.0
+		await get_tree().create_timer(0.1).timeout
+		_start_intermission()
+		var env = _world.get_node_or_null("WorldEnvironment")
+		if env:
+			var envi: Environment = env.environment
+			match i:
+				0:  #orest
+					envi.ambient_light_color = Color(1.0, 1.0, 1.0, 1.0)
+					envi.fog_light_color = Color(0.605, 0.867, 0.595, 1.0)
+				1:  #snow
+					envi.ambient_light_color = Color(0.902, 0.88, 1.0, 1.0)
+					envi.fog_light_color = Color(0.83, 0.931, 0.975, 1.0)
+				2:  #volcano
+					envi.ambient_light_color = Color(1.0, 0.433, 0.282, 1.0)
+					envi.fog_light_color = Color(1.0, 0.385, 0.343, 1.0)
+	
+func cannon_entered():
+	print("enter")
+	change_biome(current_island+1) 
+
 
 func change_volume(valuediff:float,music:bool)->void:
 	if music:
@@ -391,20 +447,42 @@ func _start_wave() -> void:
 	enemies_changed.emit(_queue.size() + alive)
 
 
-func _compose(number: int) -> Array[int]:
+func _compose(number: int) -> Array[int]: #someone help im pullig an all nigher
 	var total = base_enemy_count + enemies_per_wave * (number - 1)
 	var bats = 0
 	var goblins = 0
-	var goblinboss=0
-	if number >= 2:
-		goblins = int(round(float(total) * minf(0.2 + 0.05 * float(number - 2), 0.45)))
-	if number >= 3:
-		bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
-	if number >= 10:
-		goblinboss = number/10.0
+	var wolves = 0
+	var ice_bats = 0
+	var ice_slimes = 0
+	var goblinboss = 0
+	var yeti = 0
+	if number <= 10:
+		if number >= 2:
+			goblins = int(round(float(total) * minf(0.2 + 0.05 * float(number - 2), 0.45)))
+		if number >= 3:
+			bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
+		if number == 10:
+			goblinboss = 1
+		var slimes = maxi(total - goblins - bats, 1)
+			
+	elif number <= 20: #if number <=20   
 		
-	var slimes := maxi(total - goblins - bats, 1)
+		wolves = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
+		ice_bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
+		
+		if number == 20:
+			yeti = number/20
+		var slimes = maxi(total - wolves - ice_bats, 1)
+		
+	else: #volcano  #thbis will never exist :pray:
+		
+		wolves = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
+		bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
+		yeti = number/20
+		
+	var slimes = maxi(total - goblins - wolves - bats - ice_bats - ice_slimes, 1)
 	var list: Array[int] = []
+	
 	for i in slimes:
 		list.append(0)
 	for i in goblins:
@@ -413,9 +491,16 @@ func _compose(number: int) -> Array[int]:
 		list.append(2)
 	for i in goblinboss:
 		list.append(3)
+	for i in wolves:
+		list.append(4)
+	for i in ice_bats:
+		list.append(5)
+	for i in ice_slimes:
+		list.append(6)
+	for i in yeti:
+		list.append(7)
 	list.shuffle()
 	return list
-
 
 func _spawn_point(flying: bool) -> Vector3:
 	var space := _world.get_world_3d().direct_space_state
@@ -444,7 +529,17 @@ func _spawn(k: int) -> void:
 		scene = bat_scene
 	elif k == 3:
 		scene = goblinboss_scene
+	elif k == 4:
+		scene = wolf_scene
+	elif k == 5:
+		scene = ice_bat_scene
+	elif k == 6:
+		scene = ice_slime_scene
+	elif k == 7:
+		scene = yeti_boss_scene
 	
+
+		
 	if scene == null:
 		return
 		
@@ -460,11 +555,19 @@ func _spawn(k: int) -> void:
 		enemy.Stomps.connect(SpawnRocks)
 	if enemy.has_signal("HurtPlayer"):
 		enemy.HurtPlayer.connect(BossBounce)
+		
+	if enemy.has_signal("SummonWolves"):
+		enemy.SummonWolves.connect(SpawnWolves)
+	if enemy.has_signal("IceSlam"):
+		enemy.IceSlam.connect(SpawnIceSpikes)
+	if enemy.has_signal("Snowball"):
+		enemy.Snowball.connect(SpawnSnowball)
+		
 	alive += 1
 	enemies_changed.emit(_queue.size() + alive)
 
-@export var common_rate = 0.1
-@export var rare_rate = 0.05
+@export var common_rate = 0.05
+@export var rare_rate = 0.03
 @export var leg_rate = 0
 func _on_enemy_died(enemy: Node) -> void:
 	enemy_died.emit(enemy)
@@ -576,7 +679,7 @@ func _on_ball_hit_enemy(_killed: bool) -> void:
 	
 func _on_ball_finished()->void:
 	sfx_land.play()
-
+var cannon_scene=preload("res://scenes/cannon.tscn")
 func _unhandled_input(event: InputEvent) -> void:
 	if over:
 		return
@@ -587,7 +690,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_shop_open(false)
 		if event.physical_keycode == KEY_Q: 
 			q()
-		if event.physical_keycode == KEY_F1: 
+		if event.is_action_pressed("inventory"):
+			set_inventory_open(not inventory_open)
+			
+		if event.physical_keycode == KEY_F1: # -------------------------------------------------------------
 			debug = not debug
 			$HUD/Root/DebugLabel.visible = debug
 		if event.physical_keycode == KEY_T and debug: # -------------------------------------------------------------
@@ -605,17 +711,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEY_K and debug: # -------------------------------------------------------------
 			for e in get_tree().get_nodes_in_group("enemies"):
 				e._die()
-		if event.physical_keycode == KEY_8 and debug:
+		if event.physical_keycode == KEY_8 and debug:# -------------------------------------------------------------
 			spawn_chest(_player.position + Vector3(0,10,0), 0)
-		if event.physical_keycode == KEY_9 and debug:
+		if event.physical_keycode == KEY_9 and debug:# -------------------------------------------------------------
 			spawn_chest(_player.position + Vector3(0,10,0), 1)
-		if event.physical_keycode == KEY_0 and debug:
+		if event.physical_keycode == KEY_0 and debug:# -------------------------------------------------------------
 			spawn_chest(_player.position + Vector3(0,10,0), 2)
-		if event.physical_keycode == KEY_7 and debug:
-			pass
-		if event.physical_keycode == KEY_J and debug:
+		if event.physical_keycode == KEY_7 and debug:# -------------------------------------------------------------
+			var cannon = cannon_scene.instantiate()
+			_world.add_child(cannon)
+			cannon.global_position = _player.global_position+Vector3(0,10,0)
+			cannon.entered.connect(cannon_entered)
+		if event.physical_keycode == KEY_J and debug:# -------------------------------------------------------------
 			points = 9999999999
-		if event.physical_keycode == KEY_H and debug:
+		if event.physical_keycode == KEY_H and debug:# -------------------------------------------------------------
 			style = 9999999999
 		if event.physical_keycode == KEY_L and debug: # -------------------------------------------------------------
 			damage_player(10,null)
@@ -625,8 +734,6 @@ func _unhandled_input(event: InputEvent) -> void:
 					_spawn(0)
 		if event.physical_keycode == KEY_2 and debug: # -------------------------------------------------------------
 					_spawn(3)
-	if event.is_action_pressed("inventory"):
-		set_inventory_open(not inventory_open)
 const s2 = preload("res://audio/activate.mp3")
 const _rewind = preload("res://audio/rewind.mp3")
 func q():
@@ -788,3 +895,63 @@ func BossBounce(Amount: float) -> void:
 	sfx_damage.play()
 	if health <= 0.0:
 		_game_over()
+		
+#snow #THERES 20 HOURS LEFT HELP MEM ME  MY TEAMATES HAVE ALL GIVEN UP WHY IS IT IN CAMEL CASE
+
+
+
+func SpawnWolves() -> void:
+	var player_pos = player_target()
+	for i in 3:
+		var angle: float = TAU * i / 3
+		var spot = player_pos + Vector3(cos(angle) * 6.0, 1.0, sin(angle) * 6.0)
+		var wolf = wolf_scene.instantiate()
+		wolf.game = self
+		_world.add_child(wolf)
+		wolf.global_position = spot
+		wolf.died.connect(_on_enemy_died)
+		alive += 1
+	enemies_changed.emit(_queue.size() + alive)
+	
+func SpawnIceSpikes(position: Vector3) -> void:
+	for ring in 3:
+		var radius = 3.0 + ring * 3.0
+		for i in 8:
+			var angle: float = TAU * i / 8
+			var spot = position + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+			_spawn_ice_spike(spot)
+		await get_tree().create_timer(0.4).timeout
+
+func _spawn_ice_spike(spot: Vector3) -> void:
+	var spike = ice_spike_scene.instantiate()
+	_world.add_child(spike)
+	spike.global_position = spot + Vector3(0.0, -2.0, 0.0)
+	var tween = create_tween()
+	tween.tween_property(spike, "global_position", spot, 0.15)
+	tween.tween_interval(0.8)
+	tween.tween_property(spike, "global_position", spot + Vector3(0.0, -2.0, 0.0), 0.4)
+	tween.tween_callback(spike.queue_free)
+	await get_tree().create_timer(0.15).timeout
+	var player_pos = player_target()
+	var distance = Vector2(player_pos.x - spot.x, player_pos.z - spot.z).length()
+	if distance < 1.2:
+		damage_player(15.0, null)
+func SpawnSnowball(position: Vector3) -> void:
+	var player_pos = player_target()
+	var direction = Vector3(player_pos.x - position.x, 0.0, player_pos.z - position.z).normalized()
+	var start = position + direction * 3.0 + Vector3(0.0, 2.0, 0.0)
+	var ball = snowball_scene.instantiate()
+	_world.add_child(ball)
+	ball.global_position = start
+	var tween = create_tween()
+	tween.tween_property(ball, "global_position", start + direction * 30.0, 1.2)
+	tween.tween_callback(ball.queue_free)
+	for t in 12:
+		await get_tree().create_timer(0.1).timeout
+		if not is_instance_valid(ball):
+			return
+		var distance = ball.global_position.distance_to(player_target())
+		if distance < 3.0:
+			damage_player(20.0, null)
+			_player.velocity += direction * 25.0 + Vector3.UP * 6.0
+			return

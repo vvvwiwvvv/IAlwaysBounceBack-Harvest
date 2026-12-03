@@ -1,7 +1,8 @@
 extends CharacterBody3D
-signal entered(pos,angle)
+signal entered()
 var island_to_go_to
-
+func _ready() -> void:
+	add_to_group("cannons")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -12,4 +13,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.has_method("_setup_input") or body.has_method("bounce_velocity"):
-		entered.emit(position,rotation)
+		entered.emit()
+		Color(0.896, 0.596, 0.0, 1.0)

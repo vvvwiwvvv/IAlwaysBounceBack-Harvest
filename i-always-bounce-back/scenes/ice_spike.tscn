@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://rr6d1t8awq3j"]
+
+[ext_resource type="PackedScene" uid="uid://ciyr2a64cxj4j" path="res://SnowBiomeme/ice_cluster2_free.glb" id="1_sq37h"]
+
+[node name="IceSpike" type="Node3D" unique_id=1404721032]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1530952427 instance=ExtResource("1_sq37h")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 4.385091, 0.006403893)

@@ -13,6 +13,8 @@ func setup(r) -> void:
 		if i != rarity:
 			models[i].queue_free()
 	rotation.y = randf()*360 -180
+	await get_tree().create_timer(120).timeout
+	queue_free()
 
 
 

@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://ccb56xp6hi1re"]
 
 [ext_resource type="Script" uid="uid://b6hg4uiupb6gf" path="res://scripts/game.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://caal1n2hg4dbp" path="res://scenes/enemies/slime.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://d22tv5s05pynr" path="res://scenes/enemies/goblin_boss.tscn" id="2_05nbr"]
+[ext_resource type="PackedScene" uid="uid://vvbl4on2psfx" path="res://scenes/enemies/wolf.tscn" id="2_8qswn"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goblin.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://rr6d1t8awq3j" path="res://scenes/ice_spike.tscn" id="3_pf7vy"]
+[ext_resource type="PackedScene" uid="uid://db5qymdumuu7w" path="res://scenes/enemies/yeti_boss.tscn" id="3_rm0al"]
 [ext_resource type="PackedScene" uid="uid://b1xhhb0kvewgi" path="res://scenes/enemies/bat.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bomkx2naa0qxx" path="res://scenes/snowball.tscn" id="4_o8ni1"]
 [ext_resource type="AudioStream" uid="uid://c5ta128fapwl1" path="res://audio/forest1.mp3" id="5_8ool0"]
 [ext_resource type="AudioStream" uid="uid://cro058g2h7vyy" path="res://audio/forest3.mp3" id="5_oaba0"]
 [ext_resource type="AudioStream" uid="uid://b7nlko7ud3ej4" path="res://audio/player_charging.mp3" id="6"]
 [ext_resource type="AudioStream" uid="uid://gidgiwo6em2c" path="res://audio/forest2.mp3" id="6_458eo"]
+[ext_resource type="PackedScene" uid="uid://ct0ywsi44gh1m" path="res://scenes/enemies/ice_bat.tscn" id="6_o8ni1"]
 [ext_resource type="AudioStream" uid="uid://cu6dqgygwasew" path="res://audio/player_landing.mp3" id="7"]
+[ext_resource type="PackedScene" uid="uid://d3yxsmm7qn6u3" path="res://scenes/enemies/ice_slime.tscn" id="7_3hbvx"]
 [ext_resource type="AudioStream" uid="uid://qsu4u8y8nk5w" path="res://audio/player_damage.mp3" id="8"]
 [ext_resource type="AudioStream" uid="uid://bnsasf5u80oug" path="res://audio/bounce.mp3" id="8_8ool0"]
 [ext_resource type="AudioStream" uid="uid://d3aonvf306cba" path="res://audio/goblin_attack.mp3" id="9"]
@@ -102,9 +107,8 @@ shadow_color = Color(0.18039216, 0.18039216, 0.18039216, 0.38039216)
 
 [sub_resource type="LabelSettings" id="LabelSettings_mqypj"]
 font_size = 46
-font_color = Color(0, 0.5646622, 0.35361102, 1)
 outline_size = 8
-outline_color = Color(0, 0.1744625, 0.08930399, 1)
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wq7lk"]
 texture = ExtResource("19_5newe")
@@ -145,7 +149,13 @@ outline_color = Color(0.08707369, 0.23574752, 0.29792252, 1)
 [node name="Game" type="Node" unique_id=1181334870]
 process_mode = 3
 script = ExtResource("1")
-slime_scene = ExtResource("2")
+wolf_scene = ExtResource("2_8qswn")
+ice_spike_scene = ExtResource("3_pf7vy")
+snowball_scene = ExtResource("4_o8ni1")
+yeti_boss_scene = ExtResource("3_rm0al")
+ice_bat_scene = ExtResource("6_o8ni1")
+ice_slime_scene = ExtResource("7_3hbvx")
+slime_scene = ExtResource("7_3hbvx")
 goblin_scene = ExtResource("3")
 bat_scene = ExtResource("4")
 goblinboss_scene = ExtResource("2_05nbr")
