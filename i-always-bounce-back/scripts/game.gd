@@ -132,13 +132,39 @@ var _world: Node3D
 @onready var sfx_bounce = preload("res://audio/bounce.mp3")
 @onready var sfx_explode = preload("res://audio/explode.mp3")
 
+@onready var forest1 = preload("res://audio/forest1.mp3")
+@onready var forest2 = preload("res://audio/forest2.mp3")
+@onready var forest3 = preload("res://audio/forest3.mp3")
+@onready var ice1 = preload("res://audio/ice1.mp3")
+@onready var ice2 = preload("res://audio/ice2.mp3")
+@onready var ice3 = preload("res://audio/ice3.mp3")
+@onready var volcano1 = preload("res://audio/volcano1.mp3")
+@onready var volcano2 = preload("res://audio/volcano2.mp3")
+@onready var volcano3 = preload("res://audio/volcano3.mp3")
 
-	
+@onready var fmusic=[forest1,forest2,forest3]
+@onready var imusic=[ice1,ice2,ice3]
+@onready var vmusic=[volcano1,volcano2,volcano3]
+
+@onready var musics = [fmusic,imusic,vmusic]
+@onready var cmusic = [forest1,forest2,forest3]
+
 func change_biome(i: int) -> void:
 	if biome_terrains[i]:
 		var old_terrain = _world.get_node_or_null("Terrain")
 		if old_terrain :
 			old_terrain.queue_free()
+		cmusic = musics[i]
+		mus1.stream = cmusic[0]
+		mus2.stream = cmusic[1]
+		mus3.stream = cmusic[2]
+		update_threat()
+		for p in [mus1, mus2, mus3]:
+			var mus = p.stream
+			mus.loop = true
+			p.stop()
+			p.play(0.0)
+			
 		var new_terrain: Node3D = biome_terrains[i].instantiate()
 		new_terrain.name = "Terrain"
 		_world.add_child(new_terrain)
@@ -424,7 +450,7 @@ func _start_intermission() -> void:
 	intermission_changed.emit(_intermission_left, true)
 	
 func update_threat()->void:
-	threat = wave + (1.0/((health/max_health)*(health/max_health)))*3
+	threat = ((wave - 1) % 10) + 1 + (1.0/((health/max_health)*(health/max_health)))*3
 	if threat > threat2:
 		change_music(mus3)
 	elif threat > threat1:
