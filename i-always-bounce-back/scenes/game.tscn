@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccb56xp6hi1re"]
 
 [ext_resource type="Script" uid="uid://b6hg4uiupb6gf" path="res://scripts/game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://caal1n2hg4dbp" path="res://scenes/enemies/slime.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://d22tv5s05pynr" path="res://scenes/enemies/goblin_boss.tscn" id="2_05nbr"]
 [ext_resource type="PackedScene" uid="uid://vvbl4on2psfx" path="res://scenes/enemies/wolf.tscn" id="2_8qswn"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/goblin.tscn" id="3"]
@@ -155,7 +156,7 @@ snowball_scene = ExtResource("4_o8ni1")
 yeti_boss_scene = ExtResource("3_rm0al")
 ice_bat_scene = ExtResource("6_o8ni1")
 ice_slime_scene = ExtResource("7_3hbvx")
-slime_scene = ExtResource("7_3hbvx")
+slime_scene = ExtResource("2")
 goblin_scene = ExtResource("3")
 bat_scene = ExtResource("4")
 goblinboss_scene = ExtResource("2_05nbr")
