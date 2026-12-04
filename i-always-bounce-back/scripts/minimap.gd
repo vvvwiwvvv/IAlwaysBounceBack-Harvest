@@ -31,7 +31,7 @@ func _draw() -> void:
 		var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30
 		if (p-c).length() > r:
 			p = c+(p-c).normalized()*r
-		if e.kind == 3: 
+		if e.is_boss(): 
 			draw_texture(boss_dot, p - boss_dot.get_size() * 0.5)
 		else:
 			draw_texture(dot, p - dot.get_size() * 0.5)

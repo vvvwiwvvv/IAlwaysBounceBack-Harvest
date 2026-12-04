@@ -9,7 +9,8 @@ var ticks = 0
 func _on_startagain_pressed() -> void:
 	create_tween().tween_property($AudioStreamPlayer, "volume_db", -80.0, 2.0)
 	await create_tween().tween_property($Dim,"modulate:a",1.0, 2.0).finished
-	game._restart()
+	game.play_death()
+	game.change_biome(0)
 
 
 func _on_giveup_pressed() -> void:

@@ -31,8 +31,11 @@ var sfx_volume = -8
 enum Stat {HEALTH, SPEED, DAMAGE, STYLE }
 var q_active = true
 
+var in_played = false
+var out_played = false
+
 var aurora_sky =preload("res://SnowBiomeme/aurora.tres")
-var forest_sky
+var forest_sky = preload("res://terrain/sky.tres")
 
 @export var threat1 := 15
 @export var threat2 := 55
@@ -65,7 +68,7 @@ const biome_terrains: Array[PackedScene] = [forest,ice,volcano]
 @export var arena_limit := 62.0
 
 @export_group("waves")
-@export var first_wave_delay := 3.0
+@export var first_wave_delay := 5.0
 @export var intermission_time := 10.0
 @export var intermission_time_boss := 30.0
 
@@ -125,12 +128,12 @@ var over = false
 var shop_open = false
 var inventory_open= false
 var chest_open = false 
-var in_intermission = false
+var in_intermission = true
 var glassed = false
 
 var _queue: Array[int] = []
 var _spawn_timer := 0.0
-var _intermission_left := 0.0
+var _intermission_left := 20.0
 var _player: CharacterBody3D
 var _ability: Node
 var _ball: CharacterBody3D
@@ -164,6 +167,34 @@ var _world: Node3D
 @onready var musics = [fmusic,imusic,vmusic]
 @onready var cmusic = [forest1,forest2,forest3]
 var current_terrain
+@export var style_requirement= 10000
+@export var points_to_style_mult = 10
+const timegod_revive = preload("res://audio/timegod_revive.mp3")
+
+func play_death():
+	var sprites = preload("res://ui/death/new_sprite_frames.tres")
+	$Cutscene/AnimatedSprite2D.visible = true
+	$Cutscene/AnimatedSprite2D.sprite_frames = sprites
+	$Cutscene/AnimatedSprite2D.frame = 0
+	$Cutscene/AnimatedSprite2D.play()
+	$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_death,CONNECT_ONE_SHOT)
+	sound(timegod_revive)
+func stop_death():
+	$Cutscene/AnimatedSprite2D.visible = false
+	$Cutscene/AnimatedSprite2D.stop()
+	_restart()
+
+
+
+func play_out():
+	if not out_played:
+		out_played = true
+		if ((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) > style_requirement:
+			pass #true
+		else:
+			pass #fake end
+	
+
 func unstuck():
 	var randx = randf()*10-5
 	var randy = randf()*10-5
@@ -217,11 +248,11 @@ func change_biome(i: int) -> void:
 			match i:
 				0:  #orest
 					envi.background_mode = Environment.BG_SKY
+					envi.sky.sky_material = forest_sky
 					envi.ambient_light_color = Color(1.0, 1.0, 1.0, 1.0)
 					envi.fog_light_color = Color(0.605, 0.867, 0.595, 1.0)
 				1:  #snow
 					envi.background_mode = Environment.BG_SKY
-					envi.sky.sky_material = forest_sky
 					envi.sky.sky_material = aurora_sky
 					envi.ambient_light_color = Color(0.121, 0.0, 0.279, 1.0)
 					envi.fog_light_color = Color(0.034, 0.132, 0.168, 1.0)
@@ -293,7 +324,6 @@ func _ready() -> void:
 	_player = _world.get_node("Player")
 	_ability = _player.get_node("SpiritAbility")
 	_ball = _ability.get_node("SpiritBall")
-	forest_sky = _world.get_node("WorldEnvironment").environment.sky.sky_material
 	_ball_base_bounces = _ball.max_bounces
 	_ball_base_flight = _ball.max_flight_time
 	_ball_base_restitution = _ball.restitution
@@ -341,7 +371,7 @@ func player_vulnerable() -> bool:
 	return not over and _ability.is_vulnerable()
 
 
-func ability() -> Node:
+func ability() -> Node: #why does this exist      im not touching this
 	return _ability
 
 
@@ -547,7 +577,7 @@ func _compose(number: int) -> Array[int]: #someone help im pullig an all nigher
 			wave_locked=true
 		slimes = maxi(total - goblins - bats, 1)
 			
-	elif current_island == 1: #if number <=20   
+	elif current_island == 1: 
 		
 		wolves = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
 		ice_bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
@@ -673,6 +703,14 @@ func _spawn(k: int) -> void:
 @export var common_rate = 0.05
 @export var rare_rate = 0.03
 @export var leg_rate = 0
+
+const golem_death=preload("res://audio/golem_deathj.mp3")
+const slime_death=preload("res://audio/slime_death.mp3")
+const flinx_death=preload("res://audio/flinx_death.mp3")
+const wolf_death = preload("res://audio/wolf_death.mp3")
+const phoenix_death=preload("res://audio/phoenixbaby_death.mp3")
+const boss_death = preload("res://audio/slice.mp3")
+
 func _on_enemy_died(enemy: Node) -> void:
 	enemy_died.emit(enemy)
 	if randf() < common_rate:
@@ -685,21 +723,39 @@ func _on_enemy_died(enemy: Node) -> void:
 		spawn_chest(enemy.position, 1)
 		spawn_chest(enemy.position, 0)
 		spawn_chest(enemy.position, 0)
+		if enemy.kind == 11:
+			play_out()
 	alive -= 1
 	kills += 1
 	points += int(enemy.points)
 	style+= style_per_enemy
 	match int(enemy.kind):  #death sounds
+		0:
+			sound(slime_death)
 		1:
 			sfx_goblin_death.play()
 		2:
 			sfx_bat_death.play()
 		3:
-			sfx_slime_death.play()
-		_:
+			pass
+		4:
+			sound(wolf_death)
+		5:
+			sfx_bat_death.play()
+		6:
+			sound(slime_death)
+		7:
+			pass
+		8:
+			sound(slime_death)
+		9:
+			sound(golem_death)
+		10:
+			sound(phoenix_death)
+		11:
 			pass
 	if enemy.is_boss(): 
-
+		sound(boss_death)
 		stop_bar()
 		style_popup.emit("Boss killed! +10")
 	else:
@@ -710,7 +766,6 @@ func _on_enemy_died(enemy: Node) -> void:
 
 	enemies_changed.emit(_queue.size() + alive)
 	
-
 
 func parry(amount:float, source: Node)->void:
 	$HUD/Parry.visible = true
@@ -790,6 +845,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if over:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+
 		if event.physical_keycode == KEY_B and (in_intermission or shop_open or debug) and wave > 0:
 			set_shop_open(not shop_open)
 		elif event.physical_keycode == KEY_ESCAPE and shop_open:
@@ -839,9 +895,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEY_1 and debug: # -------------------------------------------------------------
 					_spawn(0)
 		if event.physical_keycode == KEY_2 and debug: # -------------------------------------------------------------
-					_spawn(3)
-					_spawn(7)
-					_spawn(11)
+					match current_island:
+						0:
+							_spawn(3)
+						1:
+							_spawn(7)
+						_:
+							_spawn(11)
 		if event.physical_keycode == KEY_3 and debug: # -------------------------------------------------------------
 					change_biome(current_island+1)
 const s2 = preload("res://audio/activate.mp3")

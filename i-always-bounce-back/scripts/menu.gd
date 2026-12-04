@@ -17,11 +17,27 @@ const MUSIC := "res://audio/forest2.mp3"
 @onready var titleplayer = $titleAnim
 @onready var help = $credithelper
 @onready var helpplayer = $helpanim
-
+@onready var cutscene = $Cutscene
 var incredits = 0
+var in_played = false
+
+func play_intro():
+	get_tree().paused = true
+	if in_played:
+		return
+	in_played = true
+	var sprites = preload("res://ui/intro/intro.tres")
+	cutscene.visible = true
+	cutscene.sprite_frames = sprites
+	cutscene.frame = 0
+	cutscene.play()
+	cutscene.animation_finished.connect(stop_intro,CONNECT_ONE_SHOT)
+func stop_intro():
+	get_tree().paused = false
+	cutscene.visible = false
+	cutscene.stop()
 
 func _ready() -> void:
-	
 	rect.color = Color(0, 0, 0, 1) 
 	rect2.color = Color(0, 0, 0, 1) 
 	
@@ -31,6 +47,8 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = 60
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	play_intro()
+	
 	var stream := load(MUSIC) as AudioStreamMP3
 	if stream:
 		stream.loop = true
@@ -39,6 +57,7 @@ func _ready() -> void:
 		player.volume_db = -14.0
 		add_child(player)
 		player.play()
+		
 
 
 func glide_to(obj,target: Vector2, duration: float = 1.0) -> void:

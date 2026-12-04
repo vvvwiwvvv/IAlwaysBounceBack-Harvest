@@ -33,7 +33,7 @@ func _ready() -> void:
 	game.start_bar()
 	game.sound(spawns)
 	CoolDown = RandomTimer
-	_animation.play("Walking") # anim names must match the AnimationPlayer tho
+	_animation.play("fly") # anim names must match the AnimationPlayer tho
 
 
 func _physics_process(delta: float) -> void:
@@ -45,8 +45,8 @@ func _physics_process(delta: float) -> void:
 		State.Chase:
 			super(delta)
 			if _attack_timer >= attack_cooldown - 0.05 and _attack_timer <= attack_cooldown + 0.05: #before was == might miss
-				_animation.play("Attack")
-				_animation.queue("Walking")
+				_animation.play("fly")
+				_animation.queue("fly")
 			CoolDown -= delta
 			if CoolDown <= 0.0:
 				CoolDown = RandomTimer
@@ -79,7 +79,7 @@ func _physics_process(delta: float) -> void:
 			if StateTimer <= 0.0:
 				LoadStats()
 				CurrentState = State.Chase
-				_animation.play("Walking")
+				_animation.play("fly")
 
 
 func take_hit(amount: float, impulse: Vector3, force: float = 5, ignore_iframes = false) -> bool:
@@ -118,7 +118,7 @@ func Rest() -> void:
 	StateTimer = RestTime
 	move_speed = 0.0
 	attack_range = 0.0
-	_animation.queue("Walking")
+	_animation.queue("fly")
 
 
 func DoFireball() -> void:
@@ -127,7 +127,7 @@ func DoFireball() -> void:
 	StateTimer = AttackTime
 	move_speed = 0.0
 	attack_range = 0.0
-	_animation.play("Fireball")
+	_animation.play("summon")
 
 
 func DoTornado() -> void:
@@ -136,11 +136,11 @@ func DoTornado() -> void:
 	StateTimer = AttackTime
 	move_speed = 0.0
 	attack_range = 0.0
-	_animation.play("Tornado")
+	_animation.play("summon")
 
 
 func DoSummon() -> void:
 	game.sound(summoning)
-	_animation.play("Summon")
+	_animation.play("summon")
 	SummonPhoenix.emit()
 	Rest()

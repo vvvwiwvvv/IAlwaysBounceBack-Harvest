@@ -50,6 +50,7 @@
 [ext_resource type="Texture2D" uid="uid://c4g8yvfjdx0p8" path="res://ui/minimap/cannon_dot.png" id="27_ms3bu"]
 [ext_resource type="PackedScene" uid="uid://cd6i7cbriohry" path="res://ui/shop/chestpanel.tscn" id="27_qnb83"]
 [ext_resource type="Script" uid="uid://b1v1k0tp25a4l" path="res://scripts/game_over.gd" id="28_qouja"]
+[ext_resource type="SpriteFrames" uid="uid://w8kdveucimw0" path="res://ui/death/new_sprite_frames.tres" id="29_0rmfi"]
 [ext_resource type="Texture2D" uid="uid://bf05d2rmps5v4" path="res://ui/health/bossBarempty.png" id="30_0sl42"]
 [ext_resource type="Texture2D" uid="uid://cf83nkybuqaxa" path="res://ui/health/bossBarfull.png" id="31_oaba0"]
 [ext_resource type="Texture2D" uid="uid://ctojjl0kbn4j8" path="res://ui/overBtn.png" id="33_gxtfn"]
@@ -220,15 +221,20 @@ stream = ExtResource("11")
 volume_db = -5.0
 max_polyphony = 3
 
-[node name="SfxSlimeDeath" type="AudioStreamPlayer" parent="." unique_id=1505887531]
-stream = ExtResource("10")
-volume_db = -8.0
-pitch_scale = 1.7
-max_polyphony = 3
-
 [node name="SfxParry" type="AudioStreamPlayer" parent="." unique_id=227679159]
 stream = ExtResource("12_js0lu")
 max_polyphony = 9
+
+[node name="Cutscene" type="CanvasLayer" parent="." unique_id=1095642000]
+process_mode = 3
+layer = 100
+visible = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cutscene" unique_id=869210367]
+texture_filter = 1
+position = Vector2(579, 325)
+scale = Vector2(2.9531243, 2.9531243)
+sprite_frames = ExtResource("29_0rmfi")
 
 [node name="Minimap" type="CanvasLayer" parent="." unique_id=1697957210]
 layer = 2
@@ -554,7 +560,8 @@ H-SET STYLE TO 999999
 0-SPAWN LEGENDARY CEHST
 7-SPAWN CANNON
 1-SPAWN SLIME
-2-SPAWN GOBLINBOSS
+2-SPAWN ISLANDBOSS
+3-NEXT ISLAND
 G-REFRESH COOLDOWNS
 (SHOP MAY BE OPENED AT ANY TIME)"
 

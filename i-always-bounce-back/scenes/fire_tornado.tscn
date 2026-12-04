@@ -16,4 +16,7 @@ transform = Transform3D(-91.725464, 39.830173, 1.7410318e-06, 0, -4.3711393e-06,
 [node name="��������������������_002" parent="Sketchfab_Scene/Sketchfab_model/30ffad542c2e424599d84fabc9203915_fbx/Object_2/RootNode" parent_id_path=PackedInt32Array(993205807, 1528247639) index="2" unique_id=942526243]
 transform = Transform3D(99.80792, 6.1953473, 2.7080716e-07, 0, -4.3711393e-06, 100, 6.1953473, -99.80792, -4.362742e-06, 0.3523106, 0, 0.010923669)
 
+[node name="AnimationPlayer" parent="Sketchfab_Scene" index="1" unique_id=1747350947]
+autoplay = &"��������������������_001|Action"
+
 [editable path="Sketchfab_Scene"]

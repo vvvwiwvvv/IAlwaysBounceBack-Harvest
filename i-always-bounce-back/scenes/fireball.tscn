@@ -6,3 +6,5 @@
 
 [node name="Sketchfab_Scene" parent="." unique_id=1967099667 instance=ExtResource("1_3s14c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7254393, 0)
+
+[editable path="Sketchfab_Scene"]

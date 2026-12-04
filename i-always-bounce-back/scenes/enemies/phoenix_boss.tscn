@@ -1,18 +1,26 @@
 [gd_scene format=3 uid="uid://cw2nug3ntwx5"]
 
-[ext_resource type="PackedScene" uid="uid://qphs3n0aliwl" path="res://enemies/ice_bat/icebat.fbx" id="1_edcrw"]
 [ext_resource type="Script" uid="uid://kf48oclv2cys" path="res://scripts/EnemyScripts/phoenix_boss.gd" id="1_o1onq"]
+[ext_resource type="PackedScene" uid="uid://cbi6mdel38uqp" path="res://enemies/phoenix_boss/phoenix.gltf" id="2_o1onq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wq7lk"]
-radius = 1.1298828
-height = 3.9206543
+radius = 2.618164
+height = 5.236328
 
 [node name="PhoenixBoss" type="CharacterBody3D" unique_id=175874491]
 script = ExtResource("1_o1onq")
 
-[node name="Model" parent="." unique_id=555320972 instance=ExtResource("1_edcrw")]
-transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 0, 0)
+[node name="Model" parent="." unique_id=927886020 instance=ExtResource("2_o1onq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="head" parent="Model/body/neck" parent_id_path=PackedInt32Array(927886020, 1948175437) index="1" unique_id=758034449]
+transform = Transform3D(0.85264015, 0.1130894, -0.5101133, 3.72529e-09, 0.976296, 0.21643962, 0.5224986, -0.18454511, 0.8324292, 0, 0.375, -4.0625)
+
+[node name="tail" parent="Model/body" parent_id_path=PackedInt32Array(927886020, 1340272634) index="3" unique_id=1986773491]
+transform = Transform3D(1, 0, 0, 0, 0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0.625, 2.3125)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1589468546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.140747, 0)
 shape = SubResource("CapsuleShape3D_wq7lk")
+
+[editable path="Model"]
