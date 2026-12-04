@@ -113,18 +113,18 @@ material_override = SubResource("StandardMaterial3D_5yonl")
 shape = SubResource("ConcavePolygonShape3D_kpbwo")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1458116537]
-transform = Transform3D(0.47610468, 0, 0, 0, -8.0265245e-08, 0.47610468, 0, -0.47610468, -8.0265245e-08, -63.563187, -6.8547134, -36.832146)
+transform = Transform3D(0.47610468, 0, 0, 0, -2.0811196e-08, 0.47610468, 0, -0.47610468, -2.0811196e-08, -63.563187, -6.8547134, -36.832146)
 shape = SubResource("ConcavePolygonShape3D_upwm4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=357355887]
-transform = Transform3D(0.47610468, 0, 0, 0, -8.026524e-08, 0.47610468, 0, -0.47610468, -8.026524e-08, -63.563187, -5.7261515, -36.832146)
+[node name="lava" type="CollisionShape3D" parent="." unique_id=357355887]
+transform = Transform3D(0.47610468, 0, 0, 0, -2.0811196e-08, 0.47610468, 0, -0.47610468, -2.0811196e-08, -63.563187, -5.2326803, -36.832146)
 shape = SubResource("ConcavePolygonShape3D_2dlbo")
 
 [node name="Sketchfab_Scene" parent="." unique_id=630582241 instance=ExtResource("1_upwm4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.563187, 96.64531, 50.667877)
 
 [node name="Object_5" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Just Lava_4/Object_3_2" parent_id_path=PackedInt32Array(630582241, 2125689933) index="0" unique_id=217156771]
-transform = Transform3D(1, 0, 0, 0, 1, -1.4210855e-14, 0, 1.4210855e-14, 1, 0, 0, 2.370407)
+transform = Transform3D(1, 0, 0, 0, 1, -2.842171e-14, 0, 2.842171e-14, 1, 0, 0, 3.4068832)
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1789945685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.265244, 0)

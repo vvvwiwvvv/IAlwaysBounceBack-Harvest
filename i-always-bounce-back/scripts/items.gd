@@ -17,6 +17,16 @@ func get_items(rarity=-1)->Array:
 
 
 var items: Array = [{
+		"id": "estrogen",
+		"name": "Estrogen",
+		"desc": "Massively increase damage and health, and combo bonus, and gain 2 extra air dashes",
+		"rarity": 2,
+		"health_mult":2,
+		"damage_mult":1.5,
+		"extra_dash":2,
+		"combo_mult":1.5,
+		"icon": "res://ui/items/estrogen.png",
+	},{
 		"id": "energiser",
 		"name": "Energiser",
 		"desc": "Press Q to drastically increase damage for a short duration",
@@ -116,9 +126,9 @@ var items: Array = [{
 	}, {
 		"id": "healthy",
 		"name": "Healthy",
-		"desc": "x1.1 Health (multiplicative!)",
+		"desc": "x1.5 Health (multiplicative!)",
 		"rarity": 0,
-		"health_mult":1.1,
+		"health_mult":1.5,
 		"icon":"res://ui/items/healthy.png"
 	},   {
 		"id": "sluggish",

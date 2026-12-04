@@ -228,13 +228,14 @@ max_polyphony = 9
 [node name="Cutscene" type="CanvasLayer" parent="." unique_id=1095642000]
 process_mode = 3
 layer = 100
-visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cutscene" unique_id=869210367]
+visible = false
 texture_filter = 1
 position = Vector2(579, 325)
 scale = Vector2(2.9531243, 2.9531243)
 sprite_frames = ExtResource("29_0rmfi")
+animation = &"out"
 
 [node name="Minimap" type="CanvasLayer" parent="." unique_id=1697957210]
 layer = 2
@@ -272,10 +273,11 @@ color = Color(0, 0, 0, 1)
 
 [node name="vignette" type="ColorRect" parent="HUD" unique_id=250369459]
 material = SubResource("ShaderMaterial_twgab")
-offset_top = -4.9999695
-offset_right = 40.0
-offset_bottom = 35.00003
-scale = Vector2(28.718868, 16.364082)
+offset_left = -7.0
+offset_top = -8.0
+offset_right = 33.0
+offset_bottom = 32.0
+scale = Vector2(29.177088, 16.625177)
 mouse_filter = 2
 
 [node name="Parry" type="ColorRect" parent="HUD" unique_id=1652859427]
@@ -553,8 +555,8 @@ Y-MUSIC MEDIUM
 U-MUSIC HIGH
 K-KILL ALL ENEMIES
 L-DAMAGE SELF 10
-J-SET POINTS TO 99999
-H-SET STYLE TO 999999
+J-SET POINTS TO 999...
+H-SET STYLE TO 999...
 8-SPAWN COMMON CHEST
 9-SPAWN RARE CHEST
 0-SPAWN LEGENDARY CEHST
@@ -562,6 +564,8 @@ H-SET STYLE TO 999999
 1-SPAWN SLIME
 2-SPAWN ISLANDBOSS
 3-NEXT ISLAND
+4-SET STYLE TO 999...
+5-CLEAR WAVE QUEUE
 G-REFRESH COOLDOWNS
 (SHOP MAY BE OPENED AT ANY TIME)"
 

@@ -36,6 +36,9 @@ func play_intro():
 	cutscene.stop()
 	cutscene.frame = 0
 func stop_intro():
+	$ColorRect3.visible=false
+	fade(rect,1.0,0.01)
+	fade(rect,0.0,1)
 	in_played=true
 	in_cutscene=false
 	cutscene.visible = false

@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cscd4yp87h37h" path="res://ui/menuPanel.png" id="2_e1j7n"]
 [ext_resource type="Texture2D" uid="uid://ckw5wdy8ah758" path="res://ui/menuButtonPressed.png" id="2_g3eks"]
 [ext_resource type="Texture2D" uid="uid://c8sd21oa70nmy" path="res://ui/icon.png" id="2_mhnvy"]
-[ext_resource type="Texture2D" uid="uid://bxtitbg0dv4v1" path="res://ui/title.png" id="3_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://dl7tc5ib0ygj1" path="res://ui/menuButtonHover.png" id="3_v86rl"]
 [ext_resource type="FontFile" uid="uid://dc0q4wb3hfdey" path="res://PixelPurl.ttf" id="5_i6lef"]
 [ext_resource type="Shader" uid="uid://cphwwv8yj8h4t" path="res://shaders/menu.gdshader" id="8_m63oq"]
+[ext_resource type="Texture2D" uid="uid://7hgmjn2ghp65" path="res://ui/titlenew.png" id="8_ub6cc"]
 [ext_resource type="Texture2D" uid="uid://b3d0vrge3x68i" path="res://ui/menu/menu1.png" id="8_umjhq"]
 [ext_resource type="Texture2D" uid="uid://duujbsik8kxbh" path="res://ui/menu/menu2.png" id="9_3qq8w"]
 [ext_resource type="Texture2D" uid="uid://xju1454xk7b6" path="res://ui/menu/menu3.png" id="10_13ief"]
@@ -395,7 +395,7 @@ animations = [{
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("title:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -441,7 +441,7 @@ markers = [{
 }]
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("title:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -612,7 +612,7 @@ text = "PRESS ANY BUTTON TO EXIT"
 label_settings = SubResource("LabelSettings_mqypj")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=382515524]
-z_index = 5
+z_index = 105
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -768,11 +768,13 @@ stretch_mode = 4
 z_index = 1
 texture_filter = 1
 layout_mode = 0
-offset_top = -5.0
-offset_right = 735.0
-offset_bottom = 71.000015
+offset_left = 330.99997
+offset_top = 48.999996
+offset_right = 1066.0
+offset_bottom = 125.000015
 scale = Vector2(1.6824596, 1.6716018)
-texture = ExtResource("3_4ytvr")
+pivot_offset = Vector2(230, 40)
+texture = ExtResource("8_ub6cc")
 expand_mode = 1
 stretch_mode = 4
 
@@ -785,12 +787,14 @@ autoplay = "default"
 frame_progress = 0.89205015
 
 [node name="vignette" type="ColorRect" parent="." unique_id=125083482]
+z_index = 101
 material = SubResource("ShaderMaterial_e1j7n")
 layout_mode = 0
-offset_top = -4.9999695
-offset_right = 40.0
-offset_bottom = 35.00003
-scale = Vector2(28.718868, 16.364082)
+offset_left = -12.0
+offset_top = -7.0
+offset_right = 28.0
+offset_bottom = 33.0
+scale = Vector2(29.367111, 16.733454)
 mouse_filter = 2
 
 [node name="hover" type="Control" parent="." unique_id=1395617879]
@@ -933,7 +937,7 @@ offset_right = 889.0
 offset_bottom = 64.0
 text = ">>DISCLAIMER<<
 this game is 3D and so requires a mouse and keyboard
-(aswell as enough reasources to run!)
+(aswell as enough resources to run!)
 
 you may change volume options ingame
 USE THE UNSTUCK BUTTON IN INVENTORY IF YOU GET STUCK
@@ -956,31 +960,34 @@ libraries/ = SubResource("AnimationLibrary_3r2og")
 playback_auto_capture_transition_type = 2
 speed_scale = 2.653
 
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1289811566]
+z_index = 99
+layout_mode = 0
+offset_left = 1203.0
+offset_top = 723.99994
+offset_right = 1242.9087
+offset_bottom = 747.93677
+scale = Vector2(-31.260805, -31.260805)
+color = Color(0, 0, 0, 1)
+
 [node name="Cutscene" type="AnimatedSprite2D" parent="." unique_id=101202476]
 process_mode = 3
 z_index = 100
 texture_filter = 1
-position = Vector2(568, 318)
-scale = Vector2(2.9718666, 2.9718666)
+position = Vector2(576, 329)
+scale = Vector2(2.6503735, 2.6503735)
 sprite_frames = ExtResource("97_ub6cc")
+frame = 9
+frame_progress = 1.0
 
 [node name="Label" type="Label" parent="Cutscene" unique_id=1743298671]
-offset_left = -190.11618
-offset_top = -105.99397
-offset_right = 27.88382
-offset_bottom = -76.99397
+offset_left = -167.23497
+offset_top = -106.33049
+offset_right = 50.76503
+offset_bottom = -77.33049
 scale = Vector2(0.33106592, 0.33106592)
 text = "PRESS TO ADVANCE"
 label_settings = SubResource("LabelSettings_vtrhv")
-
-[node name="vignette" type="ColorRect" parent="Cutscene" unique_id=488321128]
-material = SubResource("ShaderMaterial_e1j7n")
-offset_left = -207.27713
-offset_top = -110.031845
-offset_right = -167.27713
-offset_bottom = -70.031845
-scale = Vector2(10.413474, 5.9336233)
-mouse_filter = 2
 
 [connection signal="mouse_entered" from="helpBtn" to="." method="_on_help_btn_mouse_entered"]
 [connection signal="mouse_exited" from="helpBtn" to="." method="_on_help_btn_mouse_exited"]

@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_br26l"]
 [ext_resource type="PackedScene" uid="uid://diytq7lbb3x80" path="res://enemies/golem/Mutant Walking.fbx" id="2_msbej"]
+[ext_resource type="Texture2D" uid="uid://ovoydyg5nvww" path="res://enemies/golem/lavagolem_0.png" id="3_msbej"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0rmfi"]
+albedo_texture = ExtResource("3_msbej")
+texture_filter = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bk1p3"]
 size = Vector3(1.800354, 1.1217041, 1)
@@ -48,6 +53,48 @@ bones/28/rotation = Quaternion(-0.07878148, 0.14958803, 0.98067814, 0.09842435)
 bones/29/rotation = Quaternion(-0.2784439, 0.05765756, -0.0027747806, 0.9587164)
 bones/30/rotation = Quaternion(0.8321555, 0.012690907, 0.038899478, 0.5530307)
 bones/31/rotation = Quaternion(0.006726601, -0.00023574033, -0.0116233565, 0.9999098)
+
+[node name="beveled_cuboid" parent="Model/Skeleton3D" index="0" unique_id=484365830]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_1" parent="Model/Skeleton3D" index="1" unique_id=713287999]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_2" parent="Model/Skeleton3D" index="2" unique_id=634806376]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_4" parent="Model/Skeleton3D" index="3" unique_id=1377701604]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_6" parent="Model/Skeleton3D" index="4" unique_id=144136833]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_7" parent="Model/Skeleton3D" index="5" unique_id=358269954]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_3" parent="Model/Skeleton3D" index="6" unique_id=1747977338]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_5" parent="Model/Skeleton3D" index="7" unique_id=1357378359]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_8" parent="Model/Skeleton3D" index="8" unique_id=1393811581]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_11" parent="Model/Skeleton3D" index="9" unique_id=211294758]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_9" parent="Model/Skeleton3D" index="10" unique_id=760726357]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_10" parent="Model/Skeleton3D" index="11" unique_id=606659588]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_12" parent="Model/Skeleton3D" index="12" unique_id=1863702604]
+material_override = SubResource("StandardMaterial3D_0rmfi")
+
+[node name="beveled_cuboid_13" parent="Model/Skeleton3D" index="13" unique_id=1230693542]
+material_override = SubResource("StandardMaterial3D_0rmfi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=874058113]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.15759277, 2.3810565, 0)

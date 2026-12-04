@@ -321,8 +321,14 @@ func _cursed2(amount,_y):
 func _cursed(enemy):
 	game.points+=enemy.points*effects["cursed"].value
 	game.style+=enemy.points*effects["cursed"].value
+
 func _stalwart_shield(amount,_y):
-	game.heal_player(min(5*effects["stalwart_shield"].count,amount))
+	if effects["stalwart_shield"].count > 2:
+		game.heal_player(8)
+	elif effects["stalwart_shield"].count > 1:
+		game.heal_player(6)
+	else:
+		game.heal_player(3)
 	
 func __keybrand(enemy,d):
 	game.sound(_swoosh)

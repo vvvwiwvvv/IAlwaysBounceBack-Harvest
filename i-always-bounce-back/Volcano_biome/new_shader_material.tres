@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://by8ywo57n5hkl"]
+
+[ext_resource type="Shader" uid="uid://bmtway0cax20g" path="res://Volcano_biome/volcanosky.gdshader" id="1_ai65y"]
+
+[resource]
+shader = ExtResource("1_ai65y")
+shader_parameter/time_scale = 0.5
+shader_parameter/base_color = Color(0.13445559, 0.005444439, 9.024516e-09, 1)
+shader_parameter/slime_color = Color(0.2535982, 0.10927751, 0, 1)
+shader_parameter/highlight_color = Color(0.65882355, 0.18431373, 0.1764706, 1)
+shader_parameter/tendril_density = 4.0
+shader_parameter/tendril_thickness = 0.3
+shader_parameter/animation_speed = 1.0
+shader_parameter/slime_wetness = 0.7

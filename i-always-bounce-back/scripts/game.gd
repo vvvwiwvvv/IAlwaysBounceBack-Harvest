@@ -36,9 +36,11 @@ var out_played = false
 
 var aurora_sky =preload("res://SnowBiomeme/aurora.tres")
 var forest_sky = preload("res://terrain/sky.tres")
+var volcano_sky = preload("res://Volcano_biome/new_shader_material.tres")
 
-@export var threat1 := 15
-@export var threat2 := 55
+@export var threat1 = 8
+@export var threat2 = 20
+
 const forest = preload("res://scenes/terrain.tscn")
 const ice = preload("res://scenes/snow_terrain.tscn")
 const volcano = preload("res://scenes/volcano_terrain.tscn")
@@ -167,16 +169,14 @@ var _world: Node3D
 @onready var musics = [fmusic,imusic,vmusic]
 @onready var cmusic = [forest1,forest2,forest3]
 var current_terrain
-@export var style_requirement= 10000
+@export var style_requirement= 20000
 @export var points_to_style_mult = 10
 const timegod_revive = preload("res://audio/timegod_revive.mp3")
 
 func play_death():
-	var sprites = preload("res://ui/death/new_sprite_frames.tres")
 	$Cutscene/AnimatedSprite2D.visible = true
-	$Cutscene/AnimatedSprite2D.sprite_frames = sprites
 	$Cutscene/AnimatedSprite2D.frame = 0
-	$Cutscene/AnimatedSprite2D.play()
+	$Cutscene/AnimatedSprite2D.play("default")
 	$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_death,CONNECT_ONE_SHOT)
 	sound(timegod_revive)
 func stop_death():
@@ -184,15 +184,39 @@ func stop_death():
 	$Cutscene/AnimatedSprite2D.stop()
 	_restart()
 
-
+var fought_phoenix = false
 
 func play_out():
+	print("1")
 	if not out_played:
+		print("2")
 		out_played = true
+		get_tree().paused = true
 		if ((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) > style_requirement:
-			pass #true
+
+			$Cutscene/AnimatedSprite2D.visible = true
+			$Cutscene/AnimatedSprite2D.frame = 0
+			$Cutscene/AnimatedSprite2D.play("out")
+			$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_out,CONNECT_ONE_SHOT)
 		else:
-			pass #fake end
+			print("3")
+
+			$Cutscene/AnimatedSprite2D.visible = true
+			$Cutscene/AnimatedSprite2D.frame = 0
+			$Cutscene/AnimatedSprite2D.play("out_fake")
+			$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_fake,CONNECT_ONE_SHOT)
+
+func stop_out():
+	get_tree().paused = false
+	$Cutscene/AnimatedSprite2D.visible = false
+	$Cutscene/AnimatedSprite2D.stop()
+func stop_fake():
+	get_tree().paused = false
+	$Cutscene/AnimatedSprite2D.visible = false
+	$Cutscene/AnimatedSprite2D.stop()
+	win = true
+var win	= false 
+
 	
 
 func unstuck():
@@ -261,7 +285,8 @@ func change_biome(i: int) -> void:
 					envi.fog_light_color = Color(1.0, 0.385, 0.343, 1.0)
 					envi.fog_enabled = false
 					envi.volumetric_fog_enabled = false
-					envi.background_mode = Environment.BG_COLOR
+					envi.background_mode = Environment.BG_SKY
+					envi.sky.sky_material = volcano_sky
 					envi.background_color = Color(0.619, 0.345, 0.207, 1.0)
 
 func cannon_entered(trans,marker):
@@ -529,7 +554,9 @@ func _start_intermission() -> void:
 	
 func update_threat()->void:
 	threat = ((wave - 1) % 10) + 1 + (1.0/((health/max_health)*(health/max_health)))*3
-	if threat > threat2:
+	if wave % 10 == 0 and wave > 0:
+		change_music(mus3)
+	elif threat > threat2:
 		change_music(mus3)
 	elif threat > threat1:
 		change_music(mus2)
@@ -723,9 +750,13 @@ func _on_enemy_died(enemy: Node) -> void:
 		spawn_chest(enemy.position, 1)
 		spawn_chest(enemy.position, 0)
 		spawn_chest(enemy.position, 0)
-		if enemy.kind == 11:
+		if current_island == 2 and not fought_phoenix:
+			$HUD/Root/Notice.text = "Freeplay Activated!"
+			$HUD/Root/Hint.text = "Freeplay Activated!"
+			print("outro")
+			fought_phoenix=true #so cant abuse freeplay
 			play_out()
-	alive -= 1
+	alive = max(alive-1,0)
 	kills += 1
 	points += int(enemy.points)
 	style+= style_per_enemy
@@ -904,6 +935,12 @@ func _unhandled_input(event: InputEvent) -> void:
 							_spawn(11)
 		if event.physical_keycode == KEY_3 and debug: # -------------------------------------------------------------
 					change_biome(current_island+1)
+		if event.physical_keycode == KEY_4 and debug: # -------------------------------------------------------------
+					style=9999999999
+		if event.physical_keycode == KEY_5 and debug: # -------------------------------------------------------------
+					_queue=[]
+				
+		
 const s2 = preload("res://audio/activate.mp3")
 const _rewind = preload("res://audio/rewind.mp3")
 func q():

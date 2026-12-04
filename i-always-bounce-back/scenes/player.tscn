@@ -122,6 +122,7 @@ process_material = ExtResource("16")
 draw_pass_1 = ExtResource("17")
 
 [node name="SpiritBall" parent="SpiritAbility" unique_id=1979897234 instance=ExtResource("18")]
+collision_layer = 8
 
 [node name="enrage" type="AudioStreamPlayer" parent="." unique_id=99977187]
 stream = ExtResource("20_i4ail")
