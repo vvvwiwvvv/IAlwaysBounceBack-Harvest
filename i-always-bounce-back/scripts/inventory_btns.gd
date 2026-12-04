@@ -69,3 +69,18 @@ func _on_quit_pressed() -> void:
 	game.sound(s2)
 	game.set_inventory_open(false)
 	game._return_to_menu()
+	
+
+
+
+func _on_unstuck_mouse_entered() -> void:
+	game.sound(s1)
+
+
+func _on_unstuck_mouse_exited() -> void:
+	game.sound(s4)
+
+
+
+func _on_unstuck_pressed() -> void:
+	game.unstuck()

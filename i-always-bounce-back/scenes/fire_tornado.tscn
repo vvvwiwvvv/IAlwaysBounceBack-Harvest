@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c8v7a87aha0lf"]
+
+[ext_resource type="PackedScene" uid="uid://bmb1d2vpea3m8" path="res://Volcano_biome/anime_fire_hurricane_vfx.glb" id="1_uhgsn"]
+
+[node name="FireTornado" type="Node3D" unique_id=87918783]
+
+[node name="Sketchfab_Scene" parent="." unique_id=993205807 instance=ExtResource("1_uhgsn")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, -0.8137226, 0)
+
+[node name="��������������������" parent="Sketchfab_Scene/Sketchfab_model/30ffad542c2e424599d84fabc9203915_fbx/Object_2/RootNode" parent_id_path=PackedInt32Array(993205807, 1528247639) index="0" unique_id=728211403]
+transform = Transform3D(-51.36604, 85.79937, 3.750409e-06, 0, -4.3711393e-06, 100, 85.79937, 51.36604, 2.2452807e-06, 2.2501774, 0, 8.157652)
+
+[node name="��������������������_001" parent="Sketchfab_Scene/Sketchfab_model/30ffad542c2e424599d84fabc9203915_fbx/Object_2/RootNode" parent_id_path=PackedInt32Array(993205807, 1528247639) index="1" unique_id=282117664]
+transform = Transform3D(-91.725464, 39.830173, 1.7410318e-06, 0, -4.3711393e-06, 100, 39.830173, 91.725464, 4.0094465e-06, 2.265022, 0, 10.9028425)
+
+[node name="��������������������_002" parent="Sketchfab_Scene/Sketchfab_model/30ffad542c2e424599d84fabc9203915_fbx/Object_2/RootNode" parent_id_path=PackedInt32Array(993205807, 1528247639) index="2" unique_id=942526243]
+transform = Transform3D(99.80792, 6.1953473, 2.7080716e-07, 0, -4.3711393e-06, 100, 6.1953473, -99.80792, -4.362742e-06, 0.3523106, 0, 0.010923669)
+
+[editable path="Sketchfab_Scene"]

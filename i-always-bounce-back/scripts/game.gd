@@ -49,7 +49,7 @@ const biome_terrains: Array[PackedScene] = [forest,ice,volcano]
 @export var ice_slime_scene: PackedScene
 @export_group("lava")
 @export var golem_scene: PackedScene
-@export var firebreath_scene: PackedScene
+@export var tornado_scene: PackedScene
 @export var fireball_scene: PackedScene
 @export var phoenix_boss_scene: PackedScene
 @export var baby_phoenix_scene: PackedScene
@@ -164,7 +164,12 @@ var _world: Node3D
 @onready var musics = [fmusic,imusic,vmusic]
 @onready var cmusic = [forest1,forest2,forest3]
 var current_terrain
-
+func unstuck():
+	var randx = randf()*10-5
+	var randy = randf()*10-5
+	var randz = randf()*10-5
+	#good nuff
+	_player.position = Vector3(_player.position.x+randx,_player.position.y+randy,_player.position.z+randz)
 func change_biome(i: int) -> void:
 	if i == 3:
 		i=0
@@ -218,8 +223,8 @@ func change_biome(i: int) -> void:
 					envi.background_mode = Environment.BG_SKY
 					envi.sky.sky_material = forest_sky
 					envi.sky.sky_material = aurora_sky
-					envi.ambient_light_color = Color(0.902, 0.88, 1.0, 1.0)
-					envi.fog_light_color = Color(0.83, 0.931, 0.975, 1.0)
+					envi.ambient_light_color = Color(0.121, 0.0, 0.279, 1.0)
+					envi.fog_light_color = Color(0.034, 0.132, 0.168, 1.0)
 				2:  #volcano
 					envi.ambient_light_color = Color(1.0, 0.433, 0.282, 1.0)
 					envi.fog_light_color = Color(1.0, 0.385, 0.343, 1.0)
@@ -656,7 +661,12 @@ func _spawn(k: int) -> void:
 		enemy.IceSlam.connect(SpawnIceSpikes)
 	if enemy.has_signal("Snowball"):
 		enemy.Snowball.connect(SpawnSnowball)
-		
+	if enemy.has_signal("SummonPhoenix"):
+		enemy.SummonPhoenix.connect(SpawnBabyPhoenix)
+	if enemy.has_signal("Tornado"):
+		enemy.Tornado.connect(SpawnTornado)
+	if enemy.has_signal("Fireball"):
+		enemy.Fireball.connect(SpawnFireball)
 	alive += 1
 	enemies_changed.emit(_queue.size() + alive)
 
@@ -829,9 +839,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEY_1 and debug: # -------------------------------------------------------------
 					_spawn(0)
 		if event.physical_keycode == KEY_2 and debug: # -------------------------------------------------------------
-					#_spawn(3)
+					_spawn(3)
 					_spawn(7)
-					#_spawn(11)
+					_spawn(11)
 		if event.physical_keycode == KEY_3 and debug: # -------------------------------------------------------------
 					change_biome(current_island+1)
 const s2 = preload("res://audio/activate.mp3")
@@ -1054,4 +1064,77 @@ func SpawnSnowball(position: Vector3) -> void:
 		if distance < 3.0:
 			damage_player(20.0, null)
 			_player.velocity += direction * 25.0 + Vector3.UP * 6.0
+			return
+#VOLCANO THERES LIKE 10 HORUS LEFTTTTTTT
+
+func SpawnBabyPhoenix() -> void:
+	var player_pos = player_target()
+	for i in 3:
+		var angle: float = TAU * i / 3
+		var spot = player_pos + Vector3(cos(angle) * 6.0, 1.0, sin(angle) * 6.0)
+		var phoenix = baby_phoenix_scene.instantiate()
+		phoenix.game = self
+		_world.add_child(phoenix)
+		phoenix.global_position = spot
+		phoenix.died.connect(_on_enemy_died)
+		alive += 1
+	enemies_changed.emit(_queue.size() + alive)
+
+func SpawnTornado(position: Vector3) -> void: 
+	var lifetime = 5
+	var speed = 10 #subject to change
+	for i in 8:
+		var angle = TAU*i/8.0 #8 cardinal directions
+		var dir = Vector3(cos(angle), 0.0, sin(angle)).normalized()
+		_spawn_tornado(position,dir,lifetime,speed)
+		
+		
+
+func _spawn_tornado(spot: Vector3,dir,lifetime,speed) -> void: #flies in direction
+	var torando = tornado_scene.instantiate()
+	_world.add_child(torando)
+	torando.global_position = spot + Vector3(0.0, -2.0, 0.0)
+	var end= spot + dir*(speed*lifetime)
+	
+	var tween = create_tween()
+	tween.tween_property(torando, "global_position", end, lifetime)
+	tween.tween_callback(torando.queue_free)
+	
+	var player_pos = player_target()
+	if Vector2(player_pos.x-spot.x,player_pos.z-spot.z).length_squared() < 1.44:
+		damage_player(50.0, null)
+		
+		
+		
+func SpawnFireball(position):
+	var count = 16
+	var interval = 0.1
+	var spread = deg_to_rad(14.0) #fireball volley attack w spread
+	for i in count:
+		var player_pos = player_target()
+		
+		var direction = Vector3(player_pos.x - position.x, 0.0, player_pos.z - position.z).normalized()
+		var angle = direction.rotated(Vector3.UP, randf_range(-spread, spread)).normalized()
+		angle = angle.rotated(angle.cross(Vector3.UP).normalized(), randf_range(-spread,spread)).normalized() #some bs
+		#angle cross for perp y -> y randomiasaition (maybe???)
+		var start = position + direction * 3.0 + Vector3(0.0, 2.0, 0.0)
+		SpawnOneFireball(start,angle)
+		await get_tree().create_timer(interval).timeout
+		
+	
+func SpawnOneFireball(start: Vector3,dir) -> void:
+	var ball = fireball_scene.instantiate()
+	_world.add_child(ball)
+	ball.global_position = start
+	var tween = create_tween()
+	tween.tween_property(ball, "global_position", start + dir * 30.0, 3)
+	tween.tween_callback(ball.queue_free)
+	for t in 12:
+		await get_tree().create_timer(0.1).timeout
+		if not is_instance_valid(ball):
+			return
+		var distance = ball.global_position.distance_to(player_target())
+		if distance < 3.0:
+			damage_player(100.0, null)
+			_player.velocity += dir * 25.0 + Vector3.UP * 6.0
 			return

@@ -20,8 +20,11 @@
 [ext_resource type="AudioStream" uid="uid://bnsasf5u80oug" path="res://audio/bounce.mp3" id="8_8ool0"]
 [ext_resource type="PackedScene" uid="uid://cty7w0tpfmw0o" path="res://scenes/enemies/golem.tscn" id="8_bk1p3"]
 [ext_resource type="AudioStream" uid="uid://d3aonvf306cba" path="res://audio/goblin_attack.mp3" id="9"]
+[ext_resource type="PackedScene" uid="uid://bc1flnqxnb7cn" path="res://scenes/fireball.tscn" id="9_66xif"]
+[ext_resource type="PackedScene" uid="uid://c8v7a87aha0lf" path="res://scenes/fire_tornado.tscn" id="9_bnuda"]
 [ext_resource type="PackedScene" uid="uid://diibycnwudbbj" path="res://scenes/enemies/baby_phoenix.tscn" id="9_n8ral"]
 [ext_resource type="AudioStream" uid="uid://07ta866kc5ij" path="res://audio/goblin_death.mp3" id="10"]
+[ext_resource type="PackedScene" uid="uid://cw2nug3ntwx5" path="res://scenes/enemies/phoenix_boss.tscn" id="10_bnuda"]
 [ext_resource type="PackedScene" uid="uid://bup0xnp4vgoyq" path="res://scenes/enemies/lava_slime.tscn" id="10_yd4ix"]
 [ext_resource type="AudioStream" uid="uid://dxj8g0rxihxkd" path="res://audio/bat_death.mp3" id="11"]
 [ext_resource type="Script" uid="uid://crn0m8mnar80r" path="res://scripts/hud.gd" id="12"]
@@ -161,6 +164,9 @@ yeti_boss_scene = ExtResource("3_rm0al")
 ice_bat_scene = ExtResource("6_o8ni1")
 ice_slime_scene = ExtResource("7_3hbvx")
 golem_scene = ExtResource("8_bk1p3")
+tornado_scene = ExtResource("9_bnuda")
+fireball_scene = ExtResource("9_66xif")
+phoenix_boss_scene = ExtResource("10_bnuda")
 baby_phoenix_scene = ExtResource("9_n8ral")
 lava_slime_scene = ExtResource("10_yd4ix")
 slime_scene = ExtResource("2")
@@ -770,8 +776,7 @@ scale = Vector2(0.5922686, 0.5922686)
 text = "CONTROLS
 WASD - Move    Q - Ability
 LMB - Dash      LMB - Parry
-TAB - Inventory  B - Shop
-"
+TAB - Inventory  B - Shop"
 label_settings = SubResource("LabelSettings_37s47")
 
 [node name="ItemsPanel" type="Panel" parent="Inventory/Control/Panel" unique_id=942736591]
@@ -819,6 +824,34 @@ offset_right = 197.85051
 offset_bottom = 239.48389
 scale = Vector2(0.6771537, 0.6771537)
 script = ExtResource("35_8qswn")
+
+[node name="unstuck" type="TextureButton" parent="Inventory/Control/Panel/BTNS" unique_id=885341069]
+texture_filter = 1
+layout_mode = 0
+offset_left = -187.05261
+offset_top = -35.085487
+offset_right = -76.05261
+offset_bottom = 15.914513
+scale = Vector2(0.8577287, 0.8577287)
+focus_mode = 0
+texture_normal = ExtResource("35_fedci")
+texture_pressed = ExtResource("36_8qswn")
+texture_hover = ExtResource("37_rm0al")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="Inventory/Control/Panel/BTNS/unstuck" unique_id=279401843]
+layout_mode = 0
+offset_left = -3.5554771
+offset_top = 14.173031
+offset_right = 173.44452
+offset_bottom = 53.17303
+scale = Vector2(0.6407404, 0.6407404)
+theme_override_colors/font_color = Color(0.45, 0.1, 0.02, 1)
+theme_override_font_sizes/font_size = 20
+text = "UNSTUCK"
+label_settings = SubResource("LabelSettings_i4re6")
+horizontal_alignment = 1
 
 [node name="musicup" type="TextureButton" parent="Inventory/Control/Panel/BTNS" unique_id=1583820680]
 texture_filter = 1
@@ -1242,6 +1275,9 @@ color = Color(0, 0, 0, 1)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameOver" unique_id=1126332426]
 volume_db = -80.0
 
+[connection signal="mouse_entered" from="Inventory/Control/Panel/BTNS/unstuck" to="Inventory/Control/Panel/BTNS" method="_on_unstuck_mouse_entered"]
+[connection signal="mouse_exited" from="Inventory/Control/Panel/BTNS/unstuck" to="Inventory/Control/Panel/BTNS" method="_on_unstuck_mouse_exited"]
+[connection signal="pressed" from="Inventory/Control/Panel/BTNS/unstuck" to="Inventory/Control/Panel/BTNS" method="_on_unstuck_pressed"]
 [connection signal="mouse_entered" from="Inventory/Control/Panel/BTNS/musicup" to="Inventory/Control/Panel/BTNS" method="_on_musicup_mouse_entered"]
 [connection signal="mouse_exited" from="Inventory/Control/Panel/BTNS/musicup" to="Inventory/Control/Panel/BTNS" method="_on_musicup_mouse_exited"]
 [connection signal="pressed" from="Inventory/Control/Panel/BTNS/musicup" to="Inventory/Control/Panel/BTNS" method="_on_musicup_pressed"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cw2nug3ntwx5"]
+
+[ext_resource type="PackedScene" uid="uid://qphs3n0aliwl" path="res://enemies/ice_bat/icebat.fbx" id="1_edcrw"]
+[ext_resource type="Script" uid="uid://kf48oclv2cys" path="res://scripts/EnemyScripts/phoenix_boss.gd" id="1_o1onq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wq7lk"]
+radius = 1.1298828
+height = 3.9206543
+
+[node name="PhoenixBoss" type="CharacterBody3D" unique_id=175874491]
+script = ExtResource("1_o1onq")
+
+[node name="Model" parent="." unique_id=555320972 instance=ExtResource("1_edcrw")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1589468546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.140747, 0)
+shape = SubResource("CapsuleShape3D_wq7lk")

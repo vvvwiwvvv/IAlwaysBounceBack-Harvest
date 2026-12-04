@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bc1flnqxnb7cn"]
+
+[ext_resource type="PackedScene" uid="uid://b3kni4lieig6" path="res://Volcano_biome/fireball_vfx.glb" id="1_3s14c"]
+
+[node name="Fireball" type="Node3D" unique_id=1579699409]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1967099667 instance=ExtResource("1_3s14c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7254393, 0)
