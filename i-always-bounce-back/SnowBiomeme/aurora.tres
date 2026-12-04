@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dsmjmm45rleju"]
+
+[ext_resource type="Shader" uid="uid://gd2168ngwcf6" path="res://shaders/aurora.gdshader" id="1_4ybsh"]
+
+[resource]
+shader = ExtResource("1_4ybsh")
+shader_parameter/sky_top = Color(0.02, 0.04, 0.1, 1)
+shader_parameter/sky_horizon = Color(0.07, 0.16, 0.24, 1)
+shader_parameter/aurora_low = Color(0.1, 0.95, 0.55, 1)
+shader_parameter/aurora_high = Color(0.55, 0.2, 0.95, 1)
+shader_parameter/speed = 0.25
+shader_parameter/intensity = 1.15

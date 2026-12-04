@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bup0xnp4vgoyq"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_rm0if"]
+[ext_resource type="PackedScene" uid="uid://b7h5vng4rn5n8" path="res://enemies/lava_slime/lavaslime.fbx" id="1_yw42k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_goadr"]
+albedo_color = Color(0.74, 0.33300003, 0, 1)
+roughness = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rm0if"]
+radius = 0.5908203
+height = 1.1816406
+
+[node name="LavaSlime" type="CharacterBody3D" unique_id=189669427]
+script = ExtResource("1_rm0if")
+kind = 8
+max_health = 75.0
+move_speed = 6.0
+damage = 25.0
+attack_cooldown = 0.75
+points = 20
+hops = true
+hop_velocity = 10.0
+hop_interval = 1.0
+
+[node name="Model" parent="." unique_id=870526160 instance=ExtResource("1_yw42k")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="beveled_cuboid" parent="Model/group" parent_id_path=PackedInt32Array(870526160, 1777433069) index="0" unique_id=1618097452]
+material_override = SubResource("StandardMaterial3D_goadr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=592906846]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.010000467, 2.211863, -0.27278137)
+shape = SubResource("CapsuleShape3D_rm0if")
+
+[editable path="Model"]

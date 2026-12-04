@@ -18,8 +18,9 @@ signal q_action
 signal enemy_died(enemy:Node)
 signal damage_player_s(amount: float, source: Node)
 
-var revive = true
 var current_island = 0 #0 forest 1 ice 2 volcano
+var wave_locked = false
+var style_mult_mult = 1
 var boss_name = ["ELDER GOBLIN", "FORSAKEN YETI", "GRAND PHOENIX"]
 var threat = 0
 var run_time := 0.0
@@ -30,9 +31,15 @@ var sfx_volume = -8
 enum Stat {HEALTH, SPEED, DAMAGE, STYLE }
 var q_active = true
 
+var aurora_sky =preload("res://SnowBiomeme/aurora.tres")
+var forest_sky
+
 @export var threat1 := 15
 @export var threat2 := 55
-@export var biome_terrains: Array[PackedScene] = [] 
+const forest = preload("res://scenes/terrain.tscn")
+const ice = preload("res://scenes/snow_terrain.tscn")
+const volcano = preload("res://scenes/volcano_terrain.tscn")
+const biome_terrains: Array[PackedScene] = [forest,ice,volcano] 
 @export_group("Snow Biome")
 @export var wolf_scene: PackedScene
 @export var ice_spike_scene: PackedScene
@@ -40,7 +47,13 @@ var q_active = true
 @export var yeti_boss_scene: PackedScene
 @export var ice_bat_scene: PackedScene
 @export var ice_slime_scene: PackedScene
-
+@export_group("lava")
+@export var golem_scene: PackedScene
+@export var firebreath_scene: PackedScene
+@export var fireball_scene: PackedScene
+@export var phoenix_boss_scene: PackedScene
+@export var baby_phoenix_scene: PackedScene
+@export var lava_slime_scene: PackedScene
 @export_group("enemies")
 @export var slime_scene: PackedScene
 @export var goblin_scene: PackedScene
@@ -54,6 +67,8 @@ var q_active = true
 @export_group("waves")
 @export var first_wave_delay := 3.0
 @export var intermission_time := 10.0
+@export var intermission_time_boss := 30.0
+
 @export var base_enemy_count := 4
 @export var enemies_per_wave := 3
 
@@ -148,35 +163,40 @@ var _world: Node3D
 
 @onready var musics = [fmusic,imusic,vmusic]
 @onready var cmusic = [forest1,forest2,forest3]
+var current_terrain
 
 func change_biome(i: int) -> void:
-	if biome_terrains[i]:
-		var old_terrain = _world.get_node_or_null("Terrain")
-		if old_terrain :
-			old_terrain.queue_free()
+	if i == 3:
+		i=0
+	if biome_terrains[i]: 
+		wave_locked = false
+		_world.remove_child(current_terrain) #cant use name,, idk why but need direct access
+		current_terrain.queue_free()
+		current_terrain = biome_terrains[i].instantiate()
+		current_terrain.name = "Terrain"
+		_world.add_child(current_terrain)
+
 		cmusic = musics[i]
 		mus1.stream = cmusic[0]
 		mus2.stream = cmusic[1]
 		mus3.stream = cmusic[2]
 		update_threat()
+		
 		for p in [mus1, mus2, mus3]:
 			var mus = p.stream
 			mus.loop = true
 			p.stop()
 			p.play(0.0)
-			
-		var new_terrain: Node3D = biome_terrains[i].instantiate()
-		new_terrain.name = "Terrain"
-		_world.add_child(new_terrain)
-		var spawn = new_terrain.get_node_or_null("PlayerSpawn")
+		await get_tree().physics_frame
+		var spawn = current_terrain.get_node_or_null("PlayerSpawn")
 		if spawn == null:
-				spawn = new_terrain.find_child("PlayerSpawn", true, false) #incase efail
+				spawn = current_terrain.find_child("PlayerSpawn", true, false) #incase efail
 		_ability._begin_transform_in()
 		_player.global_position = spawn.global_position
 		_player.global_rotation = spawn.global_rotation
 		_player.velocity = Vector3(0,0,0)
 		for e in get_tree().get_nodes_in_group("enemies"):
-			e.queue_free()
+			e._die()
 		for e in get_tree().get_nodes_in_group("chests"):
 			e.queue_free()
 		for e in get_tree().get_nodes_in_group("cannons"):
@@ -191,17 +211,33 @@ func change_biome(i: int) -> void:
 			var envi: Environment = env.environment
 			match i:
 				0:  #orest
+					envi.background_mode = Environment.BG_SKY
 					envi.ambient_light_color = Color(1.0, 1.0, 1.0, 1.0)
 					envi.fog_light_color = Color(0.605, 0.867, 0.595, 1.0)
 				1:  #snow
+					envi.background_mode = Environment.BG_SKY
+					envi.sky.sky_material = forest_sky
+					envi.sky.sky_material = aurora_sky
 					envi.ambient_light_color = Color(0.902, 0.88, 1.0, 1.0)
 					envi.fog_light_color = Color(0.83, 0.931, 0.975, 1.0)
 				2:  #volcano
 					envi.ambient_light_color = Color(1.0, 0.433, 0.282, 1.0)
 					envi.fog_light_color = Color(1.0, 0.385, 0.343, 1.0)
-	
-func cannon_entered():
-	print("enter")
+					envi.fog_enabled = false
+					envi.volumetric_fog_enabled = false
+					envi.background_mode = Environment.BG_COLOR
+					envi.background_color = Color(0.619, 0.345, 0.207, 1.0)
+
+func cannon_entered(trans,marker):
+	_player.position = marker.global_position
+	_ability._begin_transform_in()
+	_ball.position = marker.global_position
+	await get_tree().create_timer(0.5).timeout
+	_ball.position = marker.global_position
+	_player.position = marker.global_position
+	_ball.velocity = trans.basis.z.normalized()*100 + Vector3(0,100,0) 
+	await $HUD.fade(1.0,5)
+	$HUD.fade(0.0,0.5)
 	change_biome(current_island+1) 
 
 
@@ -235,6 +271,8 @@ func unfade():
 var active
 
 func _ready() -> void:
+	
+	
 	mus1.volume_db = -14.0
 	mus2.volume_db = -80.0
 	mus3.volume_db = -80.0
@@ -246,10 +284,11 @@ func _ready() -> void:
 	unfade()
 	randomize()
 	_world = get_parent()
+	current_terrain = _world.get_node_or_null("Terrain")
 	_player = _world.get_node("Player")
 	_ability = _player.get_node("SpiritAbility")
 	_ball = _ability.get_node("SpiritBall")
-	
+	forest_sky = _world.get_node("WorldEnvironment").environment.sky.sky_material
 	_ball_base_bounces = _ball.max_bounces
 	_ball_base_flight = _ball.max_flight_time
 	_ball_base_restitution = _ball.restitution
@@ -323,7 +362,7 @@ func stat_text(stat: Stat) -> String: #returns the stat in text form eg 2m/s
 		Stat.HEALTH:
 			return "%d hp" % int(stat_value(stat))
 		_:
-			return "%d x %.2f = %d" % [style,(style_mult+stat_value(stat)), style*(1.0+style_mult+stat_value(stat))]
+			return "%d x %.2f = %d" % [style,(style_mult+stat_value(stat)),style_mult_mult * style*(1.0+style_mult+stat_value(stat))]
 
 
 func upgrade_cost(stat: Stat) -> int:
@@ -446,7 +485,11 @@ func update_bar(h,max)->void:
 	$HUD/Root/BossBar/TextureProgressBar.value = h/max * 100
 func _start_intermission() -> void:
 	in_intermission = true
-	_intermission_left = intermission_time
+	if wave > 0 and wave % 10 == 0:
+		_intermission_left = intermission_time_boss
+		$HUD/Root/Notice.text = "Enter the Cannon!"
+	else:
+		_intermission_left = intermission_time
 	intermission_changed.emit(_intermission_left, true)
 	
 func update_threat()->void:
@@ -465,7 +508,8 @@ func _start_wave() -> void:
 	if shop_open:
 		set_shop_open(false)
 	in_intermission = false
-	wave += 1
+	if not wave_locked:
+		wave += 1
 	_queue = _compose(wave)
 	_spawn_timer = 0.0
 	intermission_changed.emit(0.0, false)
@@ -482,33 +526,40 @@ func _compose(number: int) -> Array[int]: #someone help im pullig an all nigher
 	var ice_slimes = 0
 	var goblinboss = 0
 	var yeti = 0
-	if number <= 10:
+	var slimes = 0
+	var lava_slimes = 0
+	var baby_phoenix = 0
+	var golems = 0
+	var phoenix = 0
+	
+	if current_island == 0:
 		if number >= 2:
 			goblins = int(round(float(total) * minf(0.2 + 0.05 * float(number - 2), 0.45)))
 		if number >= 3:
 			bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
-		if number == 10:
+		if number % 10 == 0:
 			goblinboss = 1
-		var slimes = maxi(total - goblins - bats, 1)
+			wave_locked=true
+		slimes = maxi(total - goblins - bats, 1)
 			
-	elif number <= 20: #if number <=20   
+	elif current_island == 1: #if number <=20   
 		
 		wolves = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
 		ice_bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
+		if number % 10 == 0:
+			yeti = 1
+			wave_locked=true
+		ice_slimes = maxi(total - wolves - ice_bats, 1)
 		
-		if number == 20:
-			yeti = number/20
-		var slimes = maxi(total - wolves - ice_bats, 1)
+	elif current_island == 2:
+		golems = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
+		baby_phoenix = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
+		if number % 10 == 0:
+			phoenix = number / wave
+			wave_locked=true
+		lava_slimes = maxi(total - golems - baby_phoenix , 1)
 		
-	else: #volcano  #thbis will never exist :pray:
-		
-		wolves = int(round(float(total) * minf(0.25 + 0.04 * float(number - 11), 0.45)))
-		bats = int(round(float(total) * minf(0.15 + 0.04 * float(number - 3), 0.3)))
-		yeti = number/20
-		
-	var slimes = maxi(total - goblins - wolves - bats - ice_bats - ice_slimes, 1)
 	var list: Array[int] = []
-	
 	for i in slimes:
 		list.append(0)
 	for i in goblins:
@@ -525,6 +576,15 @@ func _compose(number: int) -> Array[int]: #someone help im pullig an all nigher
 		list.append(6)
 	for i in yeti:
 		list.append(7)
+	
+	for i in lava_slimes:
+		list.append(8)
+	for i in golems:
+		list.append(9)
+	for i in baby_phoenix:
+		list.append(10)
+	for i in phoenix:
+		list.append(11)
 	list.shuffle()
 	return list
 
@@ -563,6 +623,14 @@ func _spawn(k: int) -> void:
 		scene = ice_slime_scene
 	elif k == 7:
 		scene = yeti_boss_scene
+	elif k == 8:
+		scene = lava_slime_scene
+	elif k == 9:
+		scene = golem_scene
+	elif k == 10:
+		scene = baby_phoenix_scene
+	elif k == 11:
+		scene = phoenix_boss_scene
 	
 
 		
@@ -677,11 +745,13 @@ func damage_player(amount: float, source: Node) -> void:
 	if source and int(source.kind) == 1: #doesnt play on parry
 		sfx_goblin_attack.play()
 	if health <= 0.0:
-		if revive and manager.effects.has("revive"):
-			sound(_rewind)
-			heal_player(100)
-			update_threat()
-			return
+		if manager.effects.has("revive"):
+			if manager.effects["revive"].count > 0:
+				manager.effects["revive"].count-=1
+				sound(_rewind)
+				heal_player(100)
+				update_threat()
+				return
 		_game_over()
 
 func heal_player(amount: float) -> void:
@@ -759,7 +829,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEY_1 and debug: # -------------------------------------------------------------
 					_spawn(0)
 		if event.physical_keycode == KEY_2 and debug: # -------------------------------------------------------------
-					_spawn(3)
+					#_spawn(3)
+					_spawn(7)
+					#_spawn(11)
+		if event.physical_keycode == KEY_3 and debug: # -------------------------------------------------------------
+					change_biome(current_island+1)
 const s2 = preload("res://audio/activate.mp3")
 const _rewind = preload("res://audio/rewind.mp3")
 func q():

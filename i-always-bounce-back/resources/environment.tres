@@ -1,6 +1,6 @@
-[gd_resource type="Environment" format=3]
+[gd_resource type="Environment" format=3 uid="uid://bk4cvsro48f5q"]
 
-[ext_resource type="Sky" path="res://resources/sky.tres" id="1_f7h4m"]
+[ext_resource type="Sky" uid="uid://c6l107epm3m8d" path="res://resources/sky.tres" id="1_f7h4m"]
 
 [resource]
 background_mode = 2

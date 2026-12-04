@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 signal died(enemy: Node)
 
-@export_enum("Slime", "Goblin", "Bat", "GoblinBoss","Wolf","iceBat","iceSlime","Yeti") var kind := 0
+@export_enum("Slime", "Goblin", "Bat", "GoblinBoss","Wolf","iceBat","iceSlime","Yeti","lavaSlime","Golem","Babyphoenix","phoenix") var kind := 0
 @export var max_health := 20.0
 @export var move_speed := 3.0
 @export var acceleration := 6.0
@@ -147,7 +147,7 @@ func _die() -> void:
 	if is_boss():
 		var cannon = cannon_scene.instantiate()
 		game._world.add_child(cannon)
-		cannon.global_position = global_position
+		cannon.global_position = global_position + Vector3(5,5,5)
 		cannon.entered.connect(game.cannon_entered)
 		
 

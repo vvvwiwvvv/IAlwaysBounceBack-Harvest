@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://b8mms07vgkrjk"]
 
 [ext_resource type="Script" uid="uid://761l2wllwmg7" path="res://scripts/world.gd" id="1"]
-[ext_resource type="Environment" path="res://resources/environment.tres" id="2"]
+[ext_resource type="Environment" uid="uid://bk4cvsro48f5q" path="res://resources/environment.tres" id="2"]
 [ext_resource type="PackedScene" uid="uid://bl4m8dx2n75yp" path="res://scenes/terrain.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://bh1c61boqhkgt" path="res://scenes/player.tscn" id="4"]
 [ext_resource type="Material" uid="uid://drbyxm3itr1yd" path="res://resources/water_material.tres" id="5"]
 [ext_resource type="PackedScene" uid="uid://ccb56xp6hi1re" path="res://scenes/game.tscn" id="6"]
 [ext_resource type="Script" uid="uid://y8vuhvkxrmot" path="res://scripts/item_manager.gd" id="6_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://dohi1w84lc3ig" path="res://scenes/snow_terrain.tscn" id="8_tipki"]
 
 [sub_resource type="PlaneMesh" id="water_plane"]
 size = Vector2(6000, 6000)
@@ -48,7 +47,6 @@ offset_bottom = 40.0
 script = ExtResource("6_o6xl0")
 
 [node name="Game" parent="." unique_id=2028635505 instance=ExtResource("6")]
-biome_terrains = Array[PackedScene]([ExtResource("3"), ExtResource("8_tipki")])
 
 [editable path="Terrain"]
 [editable path="Player"]

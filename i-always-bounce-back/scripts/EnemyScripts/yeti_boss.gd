@@ -15,12 +15,15 @@ var CurrentState := State.Chase
 @export var BounceDamage = 15.0
 var CoolDown = RandomTimer
 var StateTimer = 0.0
+const grunt = preload("res://audio/grunt.mp3")
+const ice = preload("res://audio/ice.mp3")
+const elk = preload("res://audio/elk.mp3")
+const snowball = preload("res://audio/snowball.mp3")
 
 var NormalSpeed = 0.0
 var NormalDamage = 0.0
 var NormalRange = 0.0
 var NormalCooldown = 0.0
-
 
 func _ready() -> void:
 	super()
@@ -107,6 +110,7 @@ func LoadStats() -> void:
 
 
 func Rest() -> void:
+	game.sound(grunt)
 	CurrentState = State.Rest
 	StateTimer = RestTime
 	move_speed = 0.0
@@ -115,6 +119,7 @@ func Rest() -> void:
 
 
 func DoSnowball() -> void:
+	game.sound(snowball)
 	CurrentState = State.Snowball
 	StateTimer = AttackTime
 	move_speed = 0.0
@@ -123,6 +128,7 @@ func DoSnowball() -> void:
 
 
 func DoIceSlam() -> void:
+	game.sound(ice)
 	CurrentState = State.IceSlam
 	StateTimer = AttackTime
 	move_speed = 0.0
@@ -131,6 +137,7 @@ func DoIceSlam() -> void:
 
 
 func DoSummon() -> void:
+	game.sound(elk)
 	_animation.play("Summon")
 	SummonWolves.emit()
 	Rest()

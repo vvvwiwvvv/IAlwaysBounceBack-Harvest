@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_461ts"]
 [ext_resource type="PackedScene" uid="uid://cmcj4a2jvis3g" path="res://enemies/ice_slime/snowguy.fbx" id="2_mbpat"]
+[ext_resource type="Texture2D" uid="uid://dmnrriu11c13n" path="res://enemies/ice_slime/snowguy_0.png" id="3_mbpat"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tl7yr"]
+albedo_texture = ExtResource("3_mbpat")
+texture_filter = 0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_461ts"]
 height = 1.7392578
@@ -21,6 +26,9 @@ falls_on_death = true
 
 [node name="Model" parent="." unique_id=1443060257 instance=ExtResource("2_mbpat")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, 0, 0)
+
+[node name="icosphere" parent="Model/head" parent_id_path=PackedInt32Array(1443060257, 1632435377) index="0" unique_id=2059223102]
+material_override = SubResource("StandardMaterial3D_tl7yr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793575662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9838474, 0)

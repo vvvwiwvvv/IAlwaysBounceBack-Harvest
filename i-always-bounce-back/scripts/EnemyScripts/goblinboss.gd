@@ -98,6 +98,10 @@ func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes =
 	game.update_bar(health-amount,max_health)
 	return super(amount, impulse, force, ignore_iframes)
 
+const cackle = preload("res://enemies/goblinBoss/cackel.mp3")
+const groan = preload("res://enemies/goblinBoss/groan.mp3")
+const boom = preload("res://enemies/goblinBoss/slam.mp3")
+const big_boom = preload("res://enemies/goblinBoss/slamhard.mp3")
 
 func SpecialAttack() -> String:
 	var attacks = ["Stomp", "Summon", "Spin"]
@@ -125,6 +129,7 @@ func Rest() -> void:
 	move_speed = 0.0
 	attack_range = 0.0
 	_animation.queue("Relax")
+	game.sound(groan)
 
 
 func Stomp() -> void:
@@ -134,14 +139,18 @@ func Stomp() -> void:
 	move_speed = 0.0
 	attack_range = 0.0
 	_animation.play("Stomp")
+	game.sound(boom)
 
 
 func Summon() -> void:
 	print("summon")
 	_animation.play("Summon")
 	SummonBats.emit()
+	game.sound(cackle)
 	Rest()
+	
 
+const speen = preload("res://enemies/goblinBoss/spin-sfx.mp3")
 
 func Spin() -> void:
 	print("spin")
@@ -150,4 +159,6 @@ func Spin() -> void:
 	move_speed = SpinSpeed
 	damage = SpinDamage
 	attack_cooldown = 0.5
+	game.sound(speen)
+	
 	_animation.play("Spin")

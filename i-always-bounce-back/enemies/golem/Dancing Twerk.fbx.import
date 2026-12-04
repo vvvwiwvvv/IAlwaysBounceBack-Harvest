@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://xnp1rkmkwkop"
-path="res://.godot/imported/Files.fbx-c504da2222467df01ce75f6e6d94f137.scn"
+uid="uid://54iskbkogqqu"
+path="res://.godot/imported/Dancing Twerk.fbx-7f4b18d03058eb3d3bb754faeb291d52.scn"
 
 [deps]
 
-source_file="res://cannon/Files.fbx"
-dest_files=["res://.godot/imported/Files.fbx-c504da2222467df01ce75f6e6d94f137.scn"]
+source_file="res://enemies/golem/Dancing Twerk.fbx"
+dest_files=["res://.godot/imported/Dancing Twerk.fbx-7f4b18d03058eb3d3bb754faeb291d52.scn"]
 
 [params]
 

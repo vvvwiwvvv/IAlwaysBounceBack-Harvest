@@ -18,8 +18,11 @@
 [ext_resource type="PackedScene" uid="uid://d3yxsmm7qn6u3" path="res://scenes/enemies/ice_slime.tscn" id="7_3hbvx"]
 [ext_resource type="AudioStream" uid="uid://qsu4u8y8nk5w" path="res://audio/player_damage.mp3" id="8"]
 [ext_resource type="AudioStream" uid="uid://bnsasf5u80oug" path="res://audio/bounce.mp3" id="8_8ool0"]
+[ext_resource type="PackedScene" uid="uid://cty7w0tpfmw0o" path="res://scenes/enemies/golem.tscn" id="8_bk1p3"]
 [ext_resource type="AudioStream" uid="uid://d3aonvf306cba" path="res://audio/goblin_attack.mp3" id="9"]
+[ext_resource type="PackedScene" uid="uid://diibycnwudbbj" path="res://scenes/enemies/baby_phoenix.tscn" id="9_n8ral"]
 [ext_resource type="AudioStream" uid="uid://07ta866kc5ij" path="res://audio/goblin_death.mp3" id="10"]
+[ext_resource type="PackedScene" uid="uid://bup0xnp4vgoyq" path="res://scenes/enemies/lava_slime.tscn" id="10_yd4ix"]
 [ext_resource type="AudioStream" uid="uid://dxj8g0rxihxkd" path="res://audio/bat_death.mp3" id="11"]
 [ext_resource type="Script" uid="uid://crn0m8mnar80r" path="res://scripts/hud.gd" id="12"]
 [ext_resource type="AudioStream" uid="uid://dnhe2svw1m78c" path="res://audio/parry.mp3" id="12_js0lu"]
@@ -41,6 +44,7 @@
 [ext_resource type="Script" uid="uid://cpic723f5p3bt" path="res://scripts/shop.gd" id="22"]
 [ext_resource type="PackedScene" uid="uid://crhko48p6p874" path="res://ui/shop/shoppanel.tscn" id="23"]
 [ext_resource type="Script" uid="uid://cplg3ifk7fb00" path="res://scripts/chest.gd" id="23_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://c4g8yvfjdx0p8" path="res://ui/minimap/cannon_dot.png" id="27_ms3bu"]
 [ext_resource type="PackedScene" uid="uid://cd6i7cbriohry" path="res://ui/shop/chestpanel.tscn" id="27_qnb83"]
 [ext_resource type="Script" uid="uid://b1v1k0tp25a4l" path="res://scripts/game_over.gd" id="28_qouja"]
 [ext_resource type="Texture2D" uid="uid://bf05d2rmps5v4" path="res://ui/health/bossBarempty.png" id="30_0sl42"]
@@ -156,6 +160,9 @@ snowball_scene = ExtResource("4_o8ni1")
 yeti_boss_scene = ExtResource("3_rm0al")
 ice_bat_scene = ExtResource("6_o8ni1")
 ice_slime_scene = ExtResource("7_3hbvx")
+golem_scene = ExtResource("8_bk1p3")
+baby_phoenix_scene = ExtResource("9_n8ral")
+lava_slime_scene = ExtResource("10_yd4ix")
 slime_scene = ExtResource("2")
 goblin_scene = ExtResource("3")
 bat_scene = ExtResource("4")
@@ -234,6 +241,7 @@ script = ExtResource("13_e1j6l")
 dot = ExtResource("14_pl11u")
 boss_dot = ExtResource("14_v2yb1")
 chest_dot = ExtResource("20_oaba0")
+cannon_dot = ExtResource("27_ms3bu")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1688158943]
 process_mode = 3

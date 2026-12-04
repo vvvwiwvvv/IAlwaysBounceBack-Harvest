@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://diibycnwudbbj"]
+
+[ext_resource type="Script" uid="uid://c3e1rhebrdx0c" path="res://scripts/enemy.gd" id="1_0roi8"]
+[ext_resource type="PackedScene" uid="uid://qphs3n0aliwl" path="res://enemies/ice_bat/icebat.fbx" id="1_g1n6i"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wq7lk"]
+radius = 0.8265588
+
+[node name="BabyPhoenix" type="CharacterBody3D" unique_id=1664372689]
+script = ExtResource("1_0roi8")
+kind = 10
+max_health = 50.0
+move_speed = 6.0
+damage = 20.0
+attack_cooldown = 0.7
+flying = true
+hover_height = 5.0
+turn_speed = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=835126832]
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 2.3926883, 0)
+shape = SubResource("SphereShape3D_wq7lk")
+
+[node name="Model" parent="." unique_id=555320972 instance=ExtResource("1_g1n6i")]
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 0, 0, 0)

@@ -23,6 +23,10 @@ var _fading := false
 @onready var hurt_rect: ColorRect = $Root/Hurt
 @onready var fade_rect: ColorRect = $Root/Fade
 
+func fade(opacity, duration):
+	var tween = create_tween()
+	tween.tween_property(fade_rect, "color:a", opacity, duration)
+	await tween.finished
 
 func _ready() -> void:
 	_game = get_parent()

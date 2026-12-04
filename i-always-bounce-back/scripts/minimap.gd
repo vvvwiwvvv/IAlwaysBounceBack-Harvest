@@ -3,6 +3,7 @@ extends Control
 @export var dot: Texture2D
 @export var boss_dot: Texture2D
 @export var chest_dot: Texture2D
+@export var cannon_dot: Texture2D
 @onready var player : CharacterBody3D = $"../../../Player"
 @onready var rig = $"../../../Player/CameraRig"
 
@@ -19,7 +20,13 @@ func _draw() -> void:
 			if (p-c).length() > r:
 				p = c+(p-c).normalized()*r
 			draw_texture(chest_dot, p - chest_dot.get_size() * 0.5)
-		
+			
+	for e in get_tree().get_nodes_in_group("cannons"):
+		var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30
+		if (p-c).length() > r:
+			p = c+(p-c).normalized()*r
+		draw_texture(cannon_dot, p - boss_dot.get_size() * 0.5)
+			
 	for e in get_tree().get_nodes_in_group("enemies"):
 		var p = c+Vector2(e.global_position.x - player.global_position.x, e.global_position.z - player.global_position.z).rotated(rig.yaw)*r/30
 		if (p-c).length() > r:
