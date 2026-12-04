@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b87puyosfm8ff" path="res://ui/intro/7.png" id="7_6ml1t"]
 [ext_resource type="Texture2D" uid="uid://craqc41770ktq" path="res://ui/intro/8.png" id="8_l1v26"]
 [ext_resource type="Texture2D" uid="uid://biu06hnefj60f" path="res://ui/intro/9.png" id="9_i00dn"]
-[ext_resource type="Texture2D" uid="uid://coq3a5plqxy81" path="res://ui/intro/10fix.png" id="10_n72yn"]
+[ext_resource type="Texture2D" uid="uid://b2py3otrbqv5m" path="res://ui/intro/10.png" id="10_b4uyl"]
 
 [resource]
 animations = [{
@@ -42,7 +42,7 @@ animations = [{
 "texture": ExtResource("9_i00dn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_n72yn")
+"texture": ExtResource("10_b4uyl")
 }],
 "loop": 0,
 "name": &"default",
