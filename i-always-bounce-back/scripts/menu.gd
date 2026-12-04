@@ -19,23 +19,58 @@ const MUSIC := "res://audio/forest2.mp3"
 @onready var helpplayer = $helpanim
 @onready var cutscene = $Cutscene
 var incredits = 0
-var in_played = false
+
+var in_cutscene = false
+static var in_played = false #static so no repeats
 
 func play_intro():
-	get_tree().paused = true
+	
 	if in_played:
 		return
 	in_played = true
+	
 	var sprites = preload("res://ui/intro/intro.tres")
 	cutscene.visible = true
 	cutscene.sprite_frames = sprites
+	in_cutscene=true
+	cutscene.stop()
 	cutscene.frame = 0
-	cutscene.play()
-	cutscene.animation_finished.connect(stop_intro,CONNECT_ONE_SHOT)
 func stop_intro():
-	get_tree().paused = false
+	in_played=true
+	in_cutscene=false
 	cutscene.visible = false
 	cutscene.stop()
+	
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key: bool = event is InputEventKey and event.pressed
+	var click: bool = event is InputEventMouseButton and event.pressed
+	if (key or click) and incredits == 2:
+		create_tween().tween_property($vignette.material, "shader_parameter/opa", 1.0, 1.0) #tween vignette parameters
+		sound(s2)
+		incredits = 0
+		creditplayer.stop()
+		helpplayer.stop()
+		glide_to(help, Vector2(0,30),0.1)
+		for child in get_children():
+			if child in moveables:
+				glide_to(child, Vector2(1500,0),0.75)
+		await get_tree().create_timer(1.0).timeout
+		titleplayer.play()
+func _input(event: InputEvent) -> void: #why does this workkkkkkkkkkkkkkkkkk
+	if in_cutscene:
+		var pressed_key = event is InputEventKey and event.pressed and not event.echo
+		var pressed_click = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+		if pressed_key or pressed_click:
+			var count = cutscene.sprite_frames.get_frame_count("default")
+			if cutscene.frame + 1 < count:
+				cutscene.frame += 1
+				sound(s1)
+			else:
+				stop_intro()
+				sound(s2)
+		get_viewport().set_input_as_handled()
+		return
 
 func _ready() -> void:
 	rect.color = Color(0, 0, 0, 1) 
@@ -47,7 +82,9 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = 60
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	play_intro()
+	
+	if not in_played:
+		play_intro()
 	
 	var stream := load(MUSIC) as AudioStreamMP3
 	if stream:
@@ -141,21 +178,6 @@ func _on_texture_button_3_pressed() -> void: #credits
 	
 	
 
-func _unhandled_input(event: InputEvent) -> void:
-	var key: bool = event is InputEventKey and event.pressed
-	var click: bool = event is InputEventMouseButton and event.pressed
-	if (key or click) and incredits == 2:
-		create_tween().tween_property($vignette.material, "shader_parameter/opa", 1.0, 1.0) #tween vignette parameters
-		sound(s2)
-		incredits = 0
-		creditplayer.stop()
-		helpplayer.stop()
-		glide_to(help, Vector2(0,30),0.1)
-		for child in get_children():
-			if child in moveables:
-				glide_to(child, Vector2(1500,0),0.75)
-		await get_tree().create_timer(1.0).timeout
-		titleplayer.play()
 
 
 func _on_start_btn_mouse_entered() -> void:

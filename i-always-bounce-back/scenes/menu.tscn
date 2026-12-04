@@ -585,6 +585,11 @@ _data = {
 &"open": SubResource("Animation_ub6cc")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_vtrhv"]
+font_size = 33
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Control" type="Control" unique_id=1164773412]
 layout_mode = 3
 anchors_preset = 15
@@ -953,12 +958,29 @@ speed_scale = 2.653
 
 [node name="Cutscene" type="AnimatedSprite2D" parent="." unique_id=101202476]
 process_mode = 3
-visible = false
 z_index = 100
 texture_filter = 1
 position = Vector2(568, 318)
 scale = Vector2(2.9718666, 2.9718666)
 sprite_frames = ExtResource("97_ub6cc")
+
+[node name="Label" type="Label" parent="Cutscene" unique_id=1743298671]
+offset_left = -190.11618
+offset_top = -105.99397
+offset_right = 27.88382
+offset_bottom = -76.99397
+scale = Vector2(0.33106592, 0.33106592)
+text = "PRESS TO ADVANCE"
+label_settings = SubResource("LabelSettings_vtrhv")
+
+[node name="vignette" type="ColorRect" parent="Cutscene" unique_id=488321128]
+material = SubResource("ShaderMaterial_e1j7n")
+offset_left = -207.27713
+offset_top = -110.031845
+offset_right = -167.27713
+offset_bottom = -70.031845
+scale = Vector2(10.413474, 5.9336233)
+mouse_filter = 2
 
 [connection signal="mouse_entered" from="helpBtn" to="." method="_on_help_btn_mouse_entered"]
 [connection signal="mouse_exited" from="helpBtn" to="." method="_on_help_btn_mouse_exited"]
