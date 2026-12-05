@@ -185,18 +185,24 @@ func stop_death():
 	_restart()
 
 var fought_phoenix = false
+var cmusicv 
 
 func play_out():
+	
 	print("1")
 	if not out_played:
+		cmusicv=music_volume
 		print("2")
 		out_played = true
 		get_tree().paused = true
+		change_volume(-1000,true)
 		if ((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) > style_requirement:
 			$Cutscene/AnimatedSprite2D.visible = true
 			$Cutscene/AnimatedSprite2D.frame = 0
 			$Cutscene/AnimatedSprite2D.play("out")
 			$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_out,CONNECT_ONE_SHOT)
+			
+			win = true
 		else:
 			print("3")
 
@@ -204,23 +210,26 @@ func play_out():
 			$Cutscene/AnimatedSprite2D.frame = 0
 			$Cutscene/AnimatedSprite2D.play("out_fake")
 			$Cutscene/AnimatedSprite2D.animation_finished.connect(stop_fake,CONNECT_ONE_SHOT)
+			win = false
 
 func stop_out():
-	get_tree().paused = false
-	$Cutscene/AnimatedSprite2D.visible = false
-	$Cutscene/AnimatedSprite2D.stop()
-func stop_fake():
+	change_volume(80+cmusicv,true)
 	get_tree().paused = false
 	$Cutscene/AnimatedSprite2D.visible = false
 	$Cutscene/AnimatedSprite2D.stop()
 	win = true
+func stop_fake():
+	change_volume(80+cmusicv,true)
+	get_tree().paused = false
+	$Cutscene/AnimatedSprite2D.visible = false
+	$Cutscene/AnimatedSprite2D.stop()
 var win	= false 
 
 	
 
 func unstuck():
 	var randx = randf()*10-5
-	var randy = randf()*10-5
+	var randy = randf()*10
 	var randz = randf()*10-5
 	#good nuff
 	_player.position = Vector3(_player.position.x+randx,_player.position.y+randy,_player.position.z+randz)
@@ -305,7 +314,7 @@ func cannon_entered(trans,marker):
 
 func change_volume(valuediff:float,music:bool)->void:
 	if music:
-		music_volume+=valuediff
+		music_volume=maxf(-80.0,music_volume+valuediff)
 		for player in get_children():
 			if player is AudioStreamPlayer and player == active:
 				player.volume_db=music_volume
@@ -757,11 +766,17 @@ func _on_enemy_died(enemy: Node) -> void:
 		spawn_chest(enemy.position, 0)
 		spawn_chest(enemy.position, 0)
 		if current_island == 2 and not fought_phoenix:
+			
 			$HUD/Root/freeplay.visible = true
-			$HUD/Root/freeplay.text = "Freeplay Activated!" + " Style acheived: " + str((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) + "/" + str(style_requirement)+"\nRestart to try to get the good end, or continue in freeplay"
 			print("outro")
 			fought_phoenix=true #so cant abuse freeplay
 			play_out()
+			var t
+			if win:
+				t = "\nRestart to get a different end, or continue in freeplay!"
+			else:
+				t = "\nRestart to get the good end, or continue in freeplay!"
+			$HUD/Root/freeplay.text = "Freeplay Activated!" + " Style acheived: " + str((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) + "/" + str(style_requirement)+t
 	alive = max(alive-1,0)
 	kills += 1
 	points += int(enemy.points)

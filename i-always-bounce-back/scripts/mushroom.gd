@@ -11,4 +11,4 @@ func _process(_delta:float)->void:
 				damage(e)
 func damage(e):
 	e.take_hit(1,Vector3(0,0,0),0)
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2).timeout #inefficient but eh
