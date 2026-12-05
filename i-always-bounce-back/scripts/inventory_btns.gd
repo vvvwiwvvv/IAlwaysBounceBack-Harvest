@@ -84,3 +84,20 @@ func _on_unstuck_mouse_exited() -> void:
 
 func _on_unstuck_pressed() -> void:
 	game.unstuck()
+	game.sound(s2)
+	
+
+
+
+
+func _on_unstuckenemeis_pressed() -> void:
+	game.sound(s2)
+	game.unstuck_enemies()
+
+
+func _on_unstuckenemeis_mouse_entered() -> void:
+	game.sound(s1)
+
+
+func _on_unstuckenemeis_mouse_exited() -> void:
+	game.sound(s4)

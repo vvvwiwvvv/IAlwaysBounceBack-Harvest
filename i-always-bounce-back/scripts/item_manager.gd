@@ -441,12 +441,12 @@ func _heal2():
 func _ice_debuff(enemy,_y):
 	if enemy:
 		game.sound(_freeze)
-		enemy.move_speed *= effects["ice_debuff"].value
+		enemy.move_speed /= effects["ice_debuff"].value
 		enemy.frost = true
 		await get_tree().create_timer(effects["ice_debuff"].count*10).timeout #stacks x 10 is duration
 		if enemy:
 			enemy.frost = false
-			enemy.move_speed /= effects["ice_debuff"].value
+			enemy.move_speed *= effects["ice_debuff"].value
 	
 func _fire_debuff(enemy,_y):
 	if enemy.has_method("take_hit"):
@@ -457,7 +457,7 @@ func _fire_debuff(enemy,_y):
 			enemy.add_child(fire)
 			fire.global_position = enemy.global_position
 			for i in amount*10:
-				await get_tree().create_timer(1/amount).timeout
+				await get_tree().create_timer(1.0/amount).timeout
 				if enemy==null or enemy.dead:
 					return
 				enemy.take_hit(dmg,Vector3(0,0,0),0,true)

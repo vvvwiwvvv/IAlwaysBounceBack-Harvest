@@ -40,7 +40,7 @@ var volcano_sky = preload("res://Volcano_biome/new_shader_material.tres")
 
 @export var threat1 = 8
 @export var threat2 = 20
-
+const cannon_shot=preload("res://audio/cannonshot.mp3")
 const forest = preload("res://scenes/terrain.tscn")
 const ice = preload("res://scenes/snow_terrain.tscn")
 const volcano = preload("res://scenes/volcano_terrain.tscn")
@@ -169,7 +169,7 @@ var _world: Node3D
 @onready var musics = [fmusic,imusic,vmusic]
 @onready var cmusic = [forest1,forest2,forest3]
 var current_terrain
-@export var style_requirement= 20000
+@export var style_requirement= 2000000
 @export var points_to_style_mult = 10
 const timegod_revive = preload("res://audio/timegod_revive.mp3")
 
@@ -193,7 +193,6 @@ func play_out():
 		out_played = true
 		get_tree().paused = true
 		if ((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) > style_requirement:
-
 			$Cutscene/AnimatedSprite2D.visible = true
 			$Cutscene/AnimatedSprite2D.frame = 0
 			$Cutscene/AnimatedSprite2D.play("out")
@@ -256,7 +255,8 @@ func change_biome(i: int) -> void:
 		_player.global_rotation = spawn.global_rotation
 		_player.velocity = Vector3(0,0,0)
 		for e in get_tree().get_nodes_in_group("enemies"):
-			e._die()
+			if not e.dead:
+				e._die()
 		for e in get_tree().get_nodes_in_group("chests"):
 			e.queue_free()
 		for e in get_tree().get_nodes_in_group("cannons"):
@@ -294,6 +294,7 @@ func cannon_entered(trans,marker):
 	_ability._begin_transform_in()
 	_ball.position = marker.global_position
 	await get_tree().create_timer(0.5).timeout
+	sound(cannon_shot)
 	_ball.position = marker.global_position
 	_player.position = marker.global_position
 	_ball.velocity = trans.basis.z.normalized()*100 + Vector3(0,100,0) 
@@ -650,7 +651,11 @@ func _compose(number: int) -> Array[int]: #someone help im pullig an all nigher
 	list.shuffle()
 	return list
 
-func _spawn_point(flying: bool) -> Vector3:
+func unstuck_enemies():
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.position = _player.position + Vector3(0,10,0)
+
+func _spawn_point(flying: bool) -> Vector3: #i dont understand this
 	var space := _world.get_world_3d().direct_space_state
 	var center := _player.global_position
 	for attempt in 12:
@@ -739,6 +744,7 @@ const phoenix_death=preload("res://audio/phoenixbaby_death.mp3")
 const boss_death = preload("res://audio/slice.mp3")
 
 func _on_enemy_died(enemy: Node) -> void:
+
 	enemy_died.emit(enemy)
 	if randf() < common_rate:
 		spawn_chest(enemy.position, 0)
@@ -751,8 +757,8 @@ func _on_enemy_died(enemy: Node) -> void:
 		spawn_chest(enemy.position, 0)
 		spawn_chest(enemy.position, 0)
 		if current_island == 2 and not fought_phoenix:
-			$HUD/Root/Notice.text = "Freeplay Activated!"
-			$HUD/Root/Hint.text = "Freeplay Activated!"
+			$HUD/Root/freeplay.visible = true
+			$HUD/Root/freeplay.text = "Freeplay Activated!" + " Style acheived: " + str((style_mult_mult * (points*points_to_style_mult + style)*(1.0+style_mult+stat_value(3)))) + "/" + str(style_requirement)+"\nRestart to try to get the good end, or continue in freeplay"
 			print("outro")
 			fought_phoenix=true #so cant abuse freeplay
 			play_out()

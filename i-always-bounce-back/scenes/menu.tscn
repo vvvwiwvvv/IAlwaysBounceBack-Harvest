@@ -576,7 +576,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(231, -460), Vector2(231, 116)]
+"values": [Vector2(186, -489), Vector2(186, 156)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3r2og"]
@@ -931,16 +931,16 @@ process_material = SubResource("ParticleProcessMaterial_mqypj")
 [node name="Label" type="Label" parent="." unique_id=253362149]
 z_index = 5
 layout_mode = 0
-offset_left = 231.0
-offset_top = -460.0
-offset_right = 889.0
-offset_bottom = 64.0
+offset_left = 186.0
+offset_top = -489.0
+offset_right = 986.0
+offset_bottom = 79.0
 text = ">>DISCLAIMER<<
 this game is 3D and so requires a mouse and keyboard
 (aswell as enough resources to run!)
 
 you may change volume options ingame
-USE THE UNSTUCK BUTTON IN INVENTORY IF YOU GET STUCK
+USE THE UNSTUCK BUTTON IN INVENTORY IF YOU OR ENEMIES GET STUCK!
 
 CONTROLS:
 TAB - INVENTORY
@@ -950,6 +950,8 @@ CTRL - ROLL
 LMB - DASH (ATTACK)
 RMB - PARRY
 B - SHOP
+Q-ABILITY
+
 
 "
 label_settings = SubResource("LabelSettings_e1j7n")
@@ -961,17 +963,19 @@ playback_auto_capture_transition_type = 2
 speed_scale = 2.653
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=1289811566]
+visible = false
 z_index = 99
 layout_mode = 0
 offset_left = 1203.0
-offset_top = 723.99994
+offset_top = 724.0
 offset_right = 1242.9087
-offset_bottom = 747.93677
+offset_bottom = 747.9368
 scale = Vector2(-31.260805, -31.260805)
 color = Color(0, 0, 0, 1)
 
 [node name="Cutscene" type="AnimatedSprite2D" parent="." unique_id=101202476]
 process_mode = 3
+visible = false
 z_index = 100
 texture_filter = 1
 position = Vector2(576, 329)
@@ -981,10 +985,10 @@ frame = 9
 frame_progress = 1.0
 
 [node name="Label" type="Label" parent="Cutscene" unique_id=1743298671]
-offset_left = -167.23497
-offset_top = -106.33049
-offset_right = 50.76503
-offset_bottom = -77.33049
+offset_left = -215.81863
+offset_top = -121.49231
+offset_right = 2.181366
+offset_bottom = -92.49231
 scale = Vector2(0.33106592, 0.33106592)
 text = "PRESS TO ADVANCE"
 label_settings = SubResource("LabelSettings_vtrhv")

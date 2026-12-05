@@ -330,7 +330,7 @@ var items: Array = [{
 		"rarity": 0,
 		"icon": "res://ui/items/frostbite.png",
 		"effect": "ice_debuff",
-		"effect_value": 0.5, #speed mult
+		"effect_value": 2, #speed divisor
 	},
 	{
 		"id": "fire_debuff",
@@ -395,7 +395,7 @@ var items: Array = [{
 		"rarity": 1,
 		"icon": "res://ui/items/thermite.png",
 		"effect": "explode_bounce",
-		"effect_value": 10,
+		"effect_value": 5,
 		
 	},	{	"id": "light_damage",
 		"name": "Light as a-",

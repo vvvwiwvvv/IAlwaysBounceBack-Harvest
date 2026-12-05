@@ -113,7 +113,9 @@ func is_boss()->bool:
 	return false
 	
 func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes: bool = false) -> bool: #added force mult for parry default so nothing breaks
-	if (dead or _hurt_timer > 0.0) and not ignore_iframes:
+	if dead:
+		return false
+	if (_hurt_timer > 0.0) and not ignore_iframes:
 		return false
 	_hurt_timer = hit_invulnerability
 	_flash_timer = 0.15
@@ -134,6 +136,8 @@ func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes: 
 var cannon_scene=preload("res://scenes/cannon.tscn")
 
 func _die() -> void:
+	if dead:
+		return #dont do more tan once
 	dead = true
 	collision_layer = 0
 	_death_timer = 0.0

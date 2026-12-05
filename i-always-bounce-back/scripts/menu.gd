@@ -25,16 +25,16 @@ static var in_played = false #static so no repeats
 
 func play_intro():
 	
-	if in_played:
-		return
-	in_played = true
-	
-	var sprites = preload("res://ui/intro/intro.tres")
-	cutscene.visible = true
-	cutscene.sprite_frames = sprites
-	in_cutscene=true
-	cutscene.stop()
-	cutscene.frame = 0
+	if not in_played:
+		
+		in_played = true
+		$ColorRect3.visible = true
+		var sprites = preload("res://ui/intro/intro.tres")
+		cutscene.visible = true
+		cutscene.sprite_frames = sprites
+		in_cutscene=true
+		cutscene.stop()
+		cutscene.frame = 0
 func stop_intro():
 	$ColorRect3.visible=false
 	fade(rect,1.0,0.01)
@@ -43,6 +43,12 @@ func stop_intro():
 	in_cutscene=false
 	cutscene.visible = false
 	cutscene.stop()
+	enter_game()
+func enter_game():
+	sound(s2)
+	glide_hover($icon, Vector2(415,160), 0.5)
+	await fade(rect,1,0.75)
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 	
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -76,6 +82,7 @@ func _input(event: InputEvent) -> void: #why does this workkkkkkkkkkkkkkkkkk
 		return
 
 func _ready() -> void:
+	
 	rect.color = Color(0, 0, 0, 1) 
 	rect2.color = Color(0, 0, 0, 1) 
 	
@@ -86,8 +93,7 @@ func _ready() -> void:
 	Engine.physics_ticks_per_second = 60
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
-	if not in_played:
-		play_intro()
+
 	
 	var stream := load(MUSIC) as AudioStreamMP3
 	if stream:
@@ -152,10 +158,10 @@ func fade(r: ColorRect, val:float = 1,duration: float = 1.0) -> void:
 	await create_tween().tween_property(r, "modulate:a", val, duration).finished
 	
 func _on_texture_button_pressed() -> void: #start
-	sound(s2)
-	glide_hover($icon, Vector2(415,160), 0.5)
-	await fade(rect,1,0.75)
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if not in_played:
+		play_intro()
+	else:
+		enter_game()
 
 func _on_texture_button_2_pressed() -> void: #quit
 	sound(s2)
