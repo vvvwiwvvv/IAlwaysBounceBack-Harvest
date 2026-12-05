@@ -8,7 +8,7 @@ enum State {Chase, Rest, Summon, Spin, Stomp}
 
 var CurrentState := State.Chase
 @export var RandomTimer = 10.0
-@export var RestTime = 3.0
+@export var RestTime = 7.0
 @export var StompTime = 0.6
 @export var SpinTime = 3.0
 @export var SpinSpeed = 9.0
@@ -89,10 +89,11 @@ func _physics_process(delta: float) -> void:
 func take_hit(amount: float, impulse: Vector3, force: float = 5,ignore_iframes = false) -> bool:
 	
 	if CurrentState != State.Rest:
-		if _hurt_timer <= 0.0 and not game.player_vulnerable():
+		if impulse.length() > 0.1 and _hurt_timer <= 0.0 and not game.player_vulnerable():
 			_hurt_timer = 0.5
 			print("haha nice try")
 			HurtPlayer.emit(BounceDamage)
+			game.sound(game.boing)
 		return false
 	amount = amount * 2
 	game.update_bar(health-amount,max_health)

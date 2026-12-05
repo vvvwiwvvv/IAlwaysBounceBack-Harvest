@@ -84,9 +84,10 @@ func _physics_process(delta: float) -> void:
 
 func take_hit(amount: float, impulse: Vector3, force: float = 5, ignore_iframes = false) -> bool:
 	if CurrentState != State.Rest:
-		if _hurt_timer <= 0.0 and not game.player_vulnerable():
+		if impulse.length() > 0.1 and _hurt_timer <= 0.0 and not game.player_vulnerable():
 			_hurt_timer = 0.5
 			HurtPlayer.emit(BounceDamage)
+			game.sound(game.boing)
 		return false
 	amount = amount * 2
 	game.update_bar(health - amount, max_health)

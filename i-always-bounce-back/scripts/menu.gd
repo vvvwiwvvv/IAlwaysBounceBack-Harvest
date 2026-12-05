@@ -92,10 +92,11 @@ func _ready() -> void:
 	var stream := load(MUSIC) as AudioStreamMP3
 	if stream:
 		stream.loop = true
-		var player := AudioStreamPlayer.new()
+		var player = AudioStreamPlayer.new()
 		player.stream = stream
 		player.volume_db = -14.0
 		add_child(player)
+		player.finished.connect(func(): player.play()) #godot mp3 dont loop sometimes
 		player.play()
 		
 

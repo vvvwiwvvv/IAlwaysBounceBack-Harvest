@@ -22,6 +22,10 @@ void vertex() {
 
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
+    #if CURRENT_RENDERER == RENDERER_COMPATIBILITY //for web sersion
+        depth = depth * 2.0 - 1.0;
+    #endif
+
 	vec4 scene = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
 	scene.xyz /= scene.w;
 	float thickness = max(VERTEX.z - scene.z, 0.0);

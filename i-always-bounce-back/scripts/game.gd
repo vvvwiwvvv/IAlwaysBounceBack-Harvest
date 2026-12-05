@@ -730,7 +730,7 @@ func _spawn(k: int) -> void:
 @export var common_rate = 0.05
 @export var rare_rate = 0.03
 @export var leg_rate = 0
-
+@onready var boing = preload("res://audio/bioing.mp3")
 const golem_death=preload("res://audio/golem_deathj.mp3")
 const slime_death=preload("res://audio/slime_death.mp3")
 const flinx_death=preload("res://audio/flinx_death.mp3")

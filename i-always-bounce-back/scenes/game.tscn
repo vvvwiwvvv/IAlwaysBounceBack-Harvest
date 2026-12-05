@@ -178,16 +178,19 @@ goblinboss_scene = ExtResource("2_05nbr")
 [node name="Music3" type="AudioStreamPlayer" parent="." unique_id=1492405853]
 stream = ExtResource("5_oaba0")
 volume_db = -14.0
+playback_type = 1
 parameters/looping = true
 
 [node name="Music2" type="AudioStreamPlayer" parent="." unique_id=1815998222]
 stream = ExtResource("6_458eo")
 volume_db = -14.0
+playback_type = 1
 parameters/looping = true
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1994123199]
 stream = ExtResource("5_8ool0")
 volume_db = -14.0
+playback_type = 1
 parameters/looping = true
 
 [node name="SfxCharge" type="AudioStreamPlayer" parent="." unique_id=1611497788]
