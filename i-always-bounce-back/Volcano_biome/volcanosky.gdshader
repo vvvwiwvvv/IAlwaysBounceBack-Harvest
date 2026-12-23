@@ -24,33 +24,33 @@ uniform float slime_wetness : hint_range(0.0, 5.0) = 0.7;
 
 float noise(vec3 p) {
 
-    vec3 i = floor(p);
+	vec3 i = floor(p);
 
-    vec3 f = fract(p);
+	vec3 f = fract(p);
 
-    f = f * f * (3.0 - 2.0 * f);
+	f = f * f * (3.0 - 2.0 * f);
 
 
 
-    float n = i.x + i.y * 57.0 + i.z * 113.0;
+	float n = i.x + i.y * 57.0 + i.z * 113.0;
 
-    return mix(
+	return mix(
 
-        mix(mix(fract(sin(n) * 43758.5453),
+		mix(mix(fract(sin(n) * 43758.5453),
 
-                fract(sin(n + 1.0) * 43758.5453), f.x),
+				fract(sin(n + 1.0) * 43758.5453), f.x),
 
-            mix(fract(sin(n + 57.0) * 43758.5453),
+			mix(fract(sin(n + 57.0) * 43758.5453),
 
-                fract(sin(n + 58.0) * 43758.5453), f.x), f.y),
+				fract(sin(n + 58.0) * 43758.5453), f.x), f.y),
 
-        mix(mix(fract(sin(n + 113.0) * 43758.5453),
+		mix(mix(fract(sin(n + 113.0) * 43758.5453),
 
-                fract(sin(n + 114.0) * 43758.5453), f.x),
+				fract(sin(n + 114.0) * 43758.5453), f.x),
 
-            mix(fract(sin(n + 170.0) * 43758.5453),
+			mix(fract(sin(n + 170.0) * 43758.5453),
 
-                fract(sin(n + 171.0) * 43758.5453), f.x), f.y), f.z);
+				fract(sin(n + 171.0) * 43758.5453), f.x), f.y), f.z);
 
 }
 
@@ -60,25 +60,25 @@ float noise(vec3 p) {
 
 float fbm(vec3 p) {
 
-    float value = 0.0;
+	float value = 0.0;
 
-    float amplitude = 0.5;
+	float amplitude = 0.5;
 
-    float frequency = 1.0;
+	float frequency = 1.0;
 
 
 
-    for (int i = 0; i < 5; i++) {
+	for (int i = 0; i < 5; i++) {
 
-        value += amplitude * noise(p * frequency);
+		value += amplitude * noise(p * frequency);
 
-        frequency *= 2.0;
+		frequency *= 2.0;
 
-        amplitude *= 0.5;
+		amplitude *= 0.5;
 
-    }
+	}
 
-    return value;
+	return value;
 
 }
 
@@ -87,29 +87,29 @@ float fbm(vec3 p) {
 
 float tendrils(vec3 dir, float time) {
 
-    vec3 p = dir * tendril_density;
+	vec3 p = dir * tendril_density;
 
-    p += vec3(time * animation_speed * 0.2, time * animation_speed * 0.15, time * animation_speed * 0.1);
-
-
-
-    float pattern = fbm(p);
-
-    pattern += fbm(p * 2.0 + vec3(time * animation_speed * 0.3)) * 0.5;
-
-    pattern += fbm(p * 4.0 - vec3(time * animation_speed * 0.2)) * 0.25;
+	p += vec3(time * animation_speed * 0.2, time * animation_speed * 0.15, time * animation_speed * 0.1);
 
 
 
-    // Create sharp tendril edges
+	float pattern = fbm(p);
 
-    float tendrils = smoothstep(0.4 - tendril_thickness, 0.4, pattern);
+	pattern += fbm(p * 2.0 + vec3(time * animation_speed * 0.3)) * 0.5;
 
-    tendrils *= smoothstep(0.4 + tendril_thickness * 2.0, 0.4 + tendril_thickness, pattern);
+	pattern += fbm(p * 4.0 - vec3(time * animation_speed * 0.2)) * 0.25;
 
 
 
-    return tendrils;
+	// Create sharp tendril edges
+
+	float tendrils = smoothstep(0.4 - tendril_thickness, 0.4, pattern);
+
+	tendrils *= smoothstep(0.4 + tendril_thickness * 2.0, 0.4 + tendril_thickness, pattern);
+
+
+
+	return tendrils;
 
 }
 
@@ -118,21 +118,21 @@ float tendrils(vec3 dir, float time) {
 
 float slime_highlight(vec3 dir, float time) {
 
-    vec3 p = dir * 3.0;
+	vec3 p = dir * 3.0;
 
-    p += vec3(sin(time * animation_speed * 0.5) * 0.5,
+	p += vec3(sin(time * animation_speed * 0.5) * 0.5,
 
-              cos(time * animation_speed * 0.3) * 0.5,
+			  cos(time * animation_speed * 0.3) * 0.5,
 
-              sin(time * animation_speed * 0.4) * 0.5);
+			  sin(time * animation_speed * 0.4) * 0.5);
 
 
 
-    float highlight = noise(p * 2.0);
+	float highlight = noise(p * 2.0);
 
-    highlight = pow(highlight, 3.0);
+	highlight = pow(highlight, 3.0);
 
-    return highlight * slime_wetness;
+	return highlight * slime_wetness;
 
 }
 
@@ -141,23 +141,23 @@ float slime_highlight(vec3 dir, float time) {
 
 float veins(vec3 dir, float time) {
 
-    vec3 p = dir * 8.0;
+	vec3 p = dir * 8.0;
 
-    float pulse = sin(time * animation_speed * 2.0) * 0.5 + 0.5;
-
-
-
-    float v = abs(sin(p.x * 3.0 + time * animation_speed) *
-
-                  sin(p.y * 3.0 - time * animation_speed * 0.7) *
-
-                  sin(p.z * 3.0 + time * animation_speed * 0.5));
-
-    v = smoothstep(0.8, 0.9, v) * pulse;
+	float pulse = sin(time * animation_speed * 2.0) * 0.5 + 0.5;
 
 
 
-    return v;
+	float v = abs(sin(p.x * 3.0 + time * animation_speed) *
+
+				  sin(p.y * 3.0 - time * animation_speed * 0.7) *
+
+				  sin(p.z * 3.0 + time * animation_speed * 0.5));
+
+	v = smoothstep(0.8, 0.9, v) * pulse;
+
+
+
+	return v;
 
 }
 
@@ -165,52 +165,52 @@ float veins(vec3 dir, float time) {
 
 void sky() {
 
-    vec3 dir = normalize(EYEDIR);
+	vec3 dir = normalize(EYEDIR);
 
-    float time = TIME * time_scale;
-
-
-
-    // Base slimy black color
-
-    vec3 color = base_color;
+	float time = TIME * time_scale;
 
 
 
-    // Add tendril patterns
+	// Base slimy black color
 
-    float tendril_pattern = tendrils(dir, time);
-
-    color = mix(color, slime_color, tendril_pattern);
+	vec3 color = base_color;
 
 
 
-    // Add glossy slime highlights
+	// Add tendril patterns
 
-    float highlight = slime_highlight(dir, time);
+	float tendril_pattern = tendrils(dir, time);
 
-    color = mix(color, highlight_color, highlight);
-
-
-
-    // Add some depth variation based on view angle
-
-    float edge_darkness = pow(1.0 - abs(dir.y), 2.0);
-
-    color *= 1.0 + edge_darkness * 0.3;
+	color = mix(color, slime_color, tendril_pattern);
 
 
 
-    // Add subtle animated distortion at edges
+	// Add glossy slime highlights
 
-    float edge_distortion = fbm(dir * 5.0 + vec3(time * animation_speed * 0.1));
+	float highlight = slime_highlight(dir, time);
 
-    edge_distortion *= edge_darkness;
-
-    color += edge_distortion * 0.05;
+	color = mix(color, highlight_color, highlight);
 
 
 
-    COLOR = color;
+	// Add some depth variation based on view angle
+
+	float edge_darkness = pow(1.0 - abs(dir.y), 2.0);
+
+	color *= 1.0 + edge_darkness * 0.3;
+
+
+
+	// Add subtle animated distortion at edges
+
+	float edge_distortion = fbm(dir * 5.0 + vec3(time * animation_speed * 0.1));
+
+	edge_distortion *= edge_darkness;
+
+	color += edge_distortion * 0.05;
+
+
+
+	COLOR = color;
 
 }
